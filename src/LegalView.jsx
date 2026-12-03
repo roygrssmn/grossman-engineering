@@ -30,27 +30,36 @@ export default function LegalView({ page, language, navigate }) {
                     language === 'en' ? (
                         <>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">1. Privacy at a Glance</h2>
-                            <p>This website uses cookie-free Cloudflare Web Analytics to understand aggregated page usage and performance. It does not use cookies or local storage to track individual visitors.</p>
+                            <p>This website uses Cloudflare for hosting and aggregated usage and performance analytics. It also saves your language and display preferences in your browser, separately from analytics.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">2. Data Controller</h2>
                             <p>{contactInfo.legalName}<br/>{contactInfo.street}<br/>{contactInfo.zipCity}<br/>{contactInfo.email}</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">3. Website Provision and Hosting</h2>
                             <p>We host our website using Cloudflare Workers. The provider is Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (hereinafter: Cloudflare).</p>
-                            <p>When you visit our website, Cloudflare automatically logs server-side connection data as our hosting provider. This supports website delivery and security.</p>
+                            <p>Cloudflare processes connection and request data to deliver and protect this website. This may include your IP address, requested URLs, and technical information about your browser. This hosting-related processing is separate from Web Analytics.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">4. Cloudflare Web Analytics</h2>
-                            <p>Cloudflare Web Analytics uses a JavaScript beacon to collect aggregated page-view and performance metrics. According to Cloudflare, the service does not collect or use visitors’ personal data and does not track individual users across websites.</p>
+                            <p>The website loads a JavaScript beacon from Cloudflare to report page-view and performance metrics. According to Cloudflare, Web Analytics does not use cookies or local storage for analytics and does not fingerprint individual visitors.</p>
+                            <p>Details are available in <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">Cloudflare’s Web Analytics documentation</a>.</p>
                             <p>More information is available in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">Cloudflare’s Privacy Policy</a>.</p>
+                            <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">5. Language and Display Preferences</h2>
+                            <p>The website saves your language (English or German) and display mode (light or dark) in your browser’s local storage so they can be restored on later visits. These values are used for presentation preferences, not visitor tracking or analytics.</p>
+                            <p>The website sets no expiry for these preferences. They remain until replaced or cleared by you or your browser. You can change them using the language and display controls, or remove them by clearing this website’s stored data in your browser settings. If storage is unavailable, the controls still work for the current visit, but your choices may not be remembered.</p>
                         </>
                     ) : (
                         <>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">1. Datenschutz auf einen Blick</h2>
-                            <p>Diese Website verwendet die cookie-freie Lösung Cloudflare Web Analytics, um aggregierte Seitenaufrufe und Leistungsdaten zu verstehen. Dabei werden weder Cookies noch lokaler Speicher zur Verfolgung einzelner Besucher eingesetzt.</p>
+                            <p>Diese Website nutzt Cloudflare für das Hosting und für aggregierte Nutzungs- und Leistungsstatistiken. Außerdem speichert sie Ihre Sprach- und Anzeigeeinstellungen in Ihrem Browser, getrennt von der Analyse.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">2. Verantwortliche Stelle</h2>
                             <p>{contactInfo.legalName}<br/>{contactInfo.street}<br/>{contactInfo.zipCity}<br/>{contactInfo.email}</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">3. Bereitstellung der Website und Hosting</h2>
-                            <p>Wir hosten unsere Website mit Cloudflare Workers. Anbieter ist Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (nachfolgend: Cloudflare). Beim Besuch dieser Website erfasst Cloudflare als Hostinganbieter serverseitig technisch notwendige Verbindungsdaten.</p>
+                            <p>Wir hosten unsere Website mit Cloudflare Workers. Anbieter ist Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (nachfolgend: Cloudflare).</p>
+                            <p>Cloudflare verarbeitet Verbindungs- und Anfragedaten, um diese Website bereitzustellen und zu schützen. Dazu können Ihre IP-Adresse, angeforderte URLs und technische Informationen über Ihren Browser gehören. Diese Verarbeitung für das Hosting ist von Web Analytics getrennt.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">4. Cloudflare Web Analytics</h2>
-                            <p>Cloudflare Web Analytics verwendet ein JavaScript-Beacon, um aggregierte Seitenaufrufe und Leistungsdaten zu erfassen. Laut Cloudflare erhebt oder verwendet der Dienst keine personenbezogenen Daten der Besucher und verfolgt einzelne Nutzer nicht über verschiedene Websites hinweg.</p>
+                            <p>Die Website lädt ein JavaScript-Beacon von Cloudflare, das Seitenaufrufe und Leistungsdaten übermittelt. Laut Cloudflare verwendet Web Analytics für die Analyse weder Cookies noch lokalen Speicher und erstellt keine individuellen Besucher-Fingerabdrücke (Fingerprinting).</p>
+                            <p>Details finden Sie in der <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">Dokumentation zu Cloudflare Web Analytics</a>.</p>
                             <p>Weitere Informationen finden Sie in der <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">Datenschutzerklärung von Cloudflare</a>.</p>
+                            <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">5. Sprach- und Anzeigeeinstellungen</h2>
+                            <p>Die Website speichert Ihre Sprache (Deutsch oder Englisch) und den Anzeigemodus (hell oder dunkel) im lokalen Speicher Ihres Browsers, um sie bei späteren Besuchen wiederherzustellen. Diese Werte dienen den Darstellungseinstellungen, nicht der Besucherverfolgung oder Analyse.</p>
+                            <p>Die Website legt für diese Einstellungen kein Ablaufdatum fest. Sie bleiben gespeichert, bis sie ersetzt oder durch Sie oder Ihren Browser gelöscht werden. Sie können die Einstellungen über die Sprach- und Anzeigeauswahl ändern oder durch Löschen der gespeicherten Daten dieser Website in Ihren Browsereinstellungen entfernen. Ist der Speicher nicht verfügbar, funktioniert die Auswahl weiterhin für den aktuellen Besuch; sie wird dann möglicherweise nicht für spätere Besuche gespeichert.</p>
                         </>
                     )
                 )}
