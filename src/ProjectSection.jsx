@@ -69,12 +69,13 @@ export default function ProjectSection({ language, projectData, navigate }) {
                                         const itemWidth = projectScrollRefMobile.current.children[0]?.offsetWidth || 0;
                                         projectScrollRefMobile.current.scrollTo({
                                             left: itemWidth * idx,
-                                            behavior: 'smooth'
+                                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                                         });
                                     }
                                 }}
-                                aria-label={`Go to page ${idx + 1}`}
-                                className={`w-2 h-2 rounded-full transition-colors ${
+                                aria-label={language === 'en' ? `Go to page ${idx + 1}` : `Zu Seite ${idx + 1}`}
+                                aria-current={currentProjectMobile === idx ? 'true' : undefined}
+                                className={`carousel-dot rounded-full transition-colors ${
                                     currentProjectMobile === idx 
                                         ? 'bg-zinc-800 dark:bg-zinc-200' 
                                         : 'bg-zinc-300 dark:bg-zinc-700'
@@ -114,12 +115,13 @@ export default function ProjectSection({ language, projectData, navigate }) {
                                         const itemWidth = projectScrollRefWeb.current.children[0]?.offsetWidth || 0;
                                         projectScrollRefWeb.current.scrollTo({
                                             left: itemWidth * idx,
-                                            behavior: 'smooth'
+                                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                                         });
                                     }
                                 }}
-                                aria-label={`Go to page ${idx + 1}`}
-                                className={`w-2 h-2 rounded-full transition-colors ${
+                                aria-label={language === 'en' ? `Go to page ${idx + 1}` : `Zu Seite ${idx + 1}`}
+                                aria-current={currentProjectWeb === idx ? 'true' : undefined}
+                                className={`carousel-dot rounded-full transition-colors ${
                                     currentProjectWeb === idx 
                                         ? 'bg-zinc-800 dark:bg-zinc-200' 
                                         : 'bg-zinc-300 dark:bg-zinc-700'

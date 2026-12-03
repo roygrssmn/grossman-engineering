@@ -1,13 +1,33 @@
+import { useEffect, useRef } from 'react';
 import { contactInfo } from './contactInfo.js';
 
 export default function Modals({ activeModal, setActiveModal, language }) {
+    const dialogRef = useRef(null);
+
+    useEffect(() => {
+        if (!activeModal) return;
+        const dialog = dialogRef.current;
+        const previousFocus = document.activeElement;
+        dialog.showModal();
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            dialog.close();
+            document.body.style.overflow = previousOverflow;
+            if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+        };
+    }, [activeModal]);
+
     if (!activeModal) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
+        <dialog ref={dialogRef} aria-labelledby="legal-dialog-title"
+            className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-transparent p-4 open:flex items-center justify-center backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+            onCancel={(event) => { event.preventDefault(); setActiveModal(null); }}
+            onClick={(event) => { if (event.target === event.currentTarget) setActiveModal(null); }}>
             <div className="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-8 md:p-12 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl rounded-2xl relative" onClick={e => e.stopPropagation()}>
                 <button onClick={() => setActiveModal(null)} className="absolute top-6 right-6 text-xl hover:text-zinc-500 text-zinc-900 dark:text-zinc-50" aria-label={language === 'en' ? 'Close modal' : 'Modal schließen'}>&times;</button>
-                <h2 className="font-serif text-3xl mb-6 text-zinc-900 dark:text-zinc-50">
+                <h2 id="legal-dialog-title" className="font-serif text-3xl mb-6 text-zinc-900 dark:text-zinc-50">
                     {activeModal === 'impressum' 
                         ? 'Impressum' 
                         : (language === 'en' ? 'Privacy Policy' : 'Datenschutzerklärung')}
@@ -59,6 +79,6 @@ export default function Modals({ activeModal, setActiveModal, language }) {
                     )}
                 </div>
             </div>
-        </div>
+        </dialog>
     );
 }

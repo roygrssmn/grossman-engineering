@@ -9,7 +9,7 @@ Ensure you have [Node.js](https://nodejs.org/) installed.
 1. Clone the repository and navigate to the project directory.
 2. Install the dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 3. Start the local development server:
    ```bash
@@ -31,15 +31,15 @@ grossman-engineering/
 ├── public/                     # Static assets (favicon, robots.txt, sitemap.xml, _redirects)
 ├── src/
 │   ├── selected_impact/           # Case study data and content
-│   │   ├── projects.jsx        # Index file exporting all case studies
-│   │   ├── rag.jsx             # Individual case study content
+│   │   ├── projects.js        # Index file exporting all case studies
+│   │   ├── demo-radar.md             # Individual case study content
 │   │   └── ...
 │   ├── areas_of_expertise/     # Core competencies data
-│   │   └── competencies.jsx    # Translations and content for the Expertise section
+│   │   └── competencies.js    # Translations and content for the Expertise section
 │   ├── App.jsx                 # Main application orchestrator & router
 │   ├── MainView.jsx            # Homepage view component
 │   ├── ProjectView.jsx         # Case study detail view component
-│   ├── contactInfo.jsx         # Global configuration for personal info & links
+│   ├── contactInfo.js         # Global configuration for personal info & links
 │   └── ...                     # Other React components (Footer, Modals, Navigation)
 ├── index.html                  # HTML entry point with SEO meta tags
 ├── package.json                # Project scripts and dependencies
@@ -50,50 +50,35 @@ grossman-engineering/
 
 To quickly update the content of your site without digging through complex UI code, modify these central files:
 
-* **Personal Info & Social Links:** Edit `src/contactInfo.jsx`. This will automatically update your email, address, GitHub, and LinkedIn links everywhere across the site (including the Impressum and Privacy Policy).
-* **Core Competencies:** Edit `src/areas_of_expertise/competencies.jsx` to update the titles and descriptions (both EN and DE) of your main skills.
+* **Personal Info & Social Links:** Edit `src/contactInfo.js`. This will automatically update your email, address, GitHub, and LinkedIn links everywhere across the site (including the Impressum and Privacy Policy).
+* **Core Competencies:** Edit `src/areas_of_expertise/competencies.js` to update the titles and descriptions (both EN and DE) of your main skills.
 * **Engineering Projects:** Edit `src/EngineeringProjectsSection.jsx` for the English/German course-project summaries, technology tags and repository links. King County and the NYC taxi pipeline share the same card layout after Selected Impact, without changing its project carousel.
 * **Translations:** Most static text translations (like headings and buttons) are handled inline using ternary operators (e.g., `language === 'en' ? 'English' : 'German'`) inside components like `MainView.jsx`, `Footer.jsx`, and `Modals.jsx`.
 
-## ➕ How to Add a New Case Study
+## Adding a case study
 
-Case studies are highly modular. To add a new one, follow these 3 steps:
+1. Add English and German Markdown files under `src/selected_impact/`, for example `my-project.md` and `my-project.de.md`.
+2. Import both with Vite's `?raw` suffix in `src/selected_impact/projects.js`.
+3. Add a keyed entry to `projectData`, following an existing bilingual entry. Supply `title`, `role`, `summary`, `tags`, `links`, and `content: { en: englishMarkdown, de: germanMarkdown }`.
+4. Check `/en/project/my-project` and `/de/project/my-project`. Set `archived: true` for archive-only work, or `detailOnly: true` to omit a detail page from the selected-work cards.
+5. Update `public/sitemap.xml` with both language URLs. Run `npm run lint` and `npm run build`.
 
-1. **Create the file:** Inside the `src/selected_impact/` folder, create a new `.jsx` file (e.g., `my-project.jsx`).
-2. **Define the data:** Export a case study object. You can use the following template:
+## Deployment and security
 
-   ```jsx
-   export const myProject = {
-       title: 'My Awesome Project',
-       role: 'Lead Engineer',
-       tags: ['React', 'Node.js', 'AWS'],
-       links: [
-           { type: 'github', url: 'https://github.com/...', label: 'View Repository' },
-           { type: 'reference', url: 'https://...', label: 'Live Site' } // Optional secondary link
-       ],
-       summary: 'A short description that appears on the homepage project card.',
-       content: (
-           <>
-               <h2 className="font-serif text-2xl mt-8 mb-4 font-medium text-zinc-900 dark:text-zinc-50">The Challenge</h2>
-               <p className="mb-4">Describe the challenge here...</p>
-               
-               <h2 className="font-serif text-2xl mt-8 mb-4 font-medium text-zinc-900 dark:text-zinc-50">The Solution</h2>
-               <p className="mb-4">Describe the solution here...</p>
-           </>
-       )
-   };
-   ```
+`npm run preview` builds the site and starts local Wrangler. `npm run deploy` builds and deploys to Cloudflare Workers; deployment is a separate publishing action.
 
-3. **Register the project:** Open `src/selected_impact/projects.jsx`, import your new file, and add it to the exported `projectData` object:
+The Vite plugin generates `dist/wrangler.json` and changes the asset directory to the built output. Deploy through the package script rather than serving the source `public/` directory directly.
 
-   ```jsx
-   import { myProject } from './my-project.jsx';
-   // ... other imports
+`public/_headers` defines the static asset security policy, including a CSP that permits Cloudflare Web Analytics. Verify the policy through local Wrangler before deploying, particularly after adding external assets or scripts.
 
-   export const projectData = {
-       // ... other projects,
-       myProject
-   };
-   ```
+Wrangler's generated `dev.local_protocol` and `dev.upstream_protocol` affect development only. These repositories do not declare zone-level HTTPS redirects or TLS policy. Production HTTPS enforcement must be verified separately; do not change development protocols to address it. HSTS is intentionally deferred until the production HTTPS policy is verified.
 
-The project will automatically appear on the homepage and generate its own valid URL route!
+### Temporary dependency override
+
+`package.json` overrides transitive `ws` versions to `^8.23.1` to address
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+The current Cloudflare Vite plugin and Miniflare pin older versions of the same
+major release. Remove this override once their dependency declarations resolve
+to patched versions without it, then repeat a clean install, audit, lint, build,
+and local Wrangler preview check. Do not use `npm audit fix --force` to downgrade
+the Cloudflare tools.
