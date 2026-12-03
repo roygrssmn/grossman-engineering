@@ -63,20 +63,22 @@ export default function EngineeringProjectsSection({ language }) {
             </h2>
             <div className="space-y-6">
                 {projects.map(project => (
-                    <article key={project.id} className="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl p-6 md:p-8">
-                        <p className="text-xs font-semibold tracking-wide uppercase text-zinc-600 dark:text-zinc-300 mb-4">{copy.context}</p>
-                        <h3 className="font-serif text-2xl leading-snug text-zinc-900 dark:text-zinc-50 mb-4">{project.title}</h3>
-                        <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">{project.summary}</p>
-                        <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">{project.focus}</p>
-                        <ul aria-label={project.stack ?? copy.stack} className="flex flex-wrap gap-2 mb-6">
-                            {project.technologies.map(technology => (
-                                <li key={technology} className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 bg-stone-100 dark:bg-zinc-800 px-2 py-1 rounded">{technology}</li>
-                            ))}
-                        </ul>
-                        <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">{project.limitation}</p>
-                        <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400">
-                            {copy.link}
-                            <span aria-hidden="true">↗</span>
+                    <article key={project.id}>
+                        <a href={project.url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${project.id}-title ${project.id}-action`} className="group block bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl p-6 md:p-8 hover:border-zinc-400 dark:hover:border-zinc-500 shadow-sm hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
+                            <p className="text-xs font-semibold tracking-wide uppercase text-zinc-600 dark:text-zinc-300 mb-4">{copy.context}</p>
+                            <h3 id={`${project.id}-title`} className="font-serif text-2xl leading-snug text-zinc-900 dark:text-zinc-50 mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{project.title}</h3>
+                            <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">{project.summary}</p>
+                            <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">{project.focus}</p>
+                            <ul aria-label={project.stack ?? copy.stack} className="flex flex-wrap gap-2 mb-6">
+                                {project.technologies.map(technology => (
+                                    <li key={technology} className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 bg-stone-100 dark:bg-zinc-800 px-2 py-1 rounded">{technology}</li>
+                                ))}
+                            </ul>
+                            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">{project.limitation}</p>
+                            <span id={`${project.id}-action`} className="inline-flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">
+                                {copy.link}
+                                <span aria-hidden="true">↗</span>
+                            </span>
                         </a>
                     </article>
                 ))}

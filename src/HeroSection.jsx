@@ -1,4 +1,4 @@
-export default function HeroSection({ language }) {
+export default function HeroSection({ language, navigate }) {
     const copy = language === 'en' ? {
         eyebrow: 'Roy Grossman · Berlin · Engineering & Quality Leader · Applied AI',
         headline: 'I build software and the teams behind it.',
@@ -7,11 +7,12 @@ export default function HeroSection({ language }) {
         contact: 'Get in touch',
         focus: 'AI Engineering capstone completed in October 2026. Now studying Machine Learning Engineering at neue fische × SPICED Academy while continuing to develop Demo Radar and DemoLogic.',
         proofHeading: 'Experience across previous roles',
+        proofContext: 'Company scale provides context; the case studies explain my contribution.',
         proof: [
-            ['QA organisation', '1 → 20'],
-            ['Product reach', '1.5M+ daily users'],
-            ['Release pipeline', '4 weeks → 2'],
-            ['Developer platform scale', '1B monthly downloads']
+            ['QA organisation', '1 → 20', 'framework'],
+            ['Product reach', '1.5M+ daily active users', 'framework'],
+            ['Release pipeline', '≈4 → 2 weeks', 'framework'],
+            ['Developer platform scale', '≈1B monthly downloads', 'developer-platform']
         ]
     } : {
         eyebrow: 'Roy Grossman · Berlin · Engineering- & Quality-Leader · Angewandte KI',
@@ -21,11 +22,12 @@ export default function HeroSection({ language }) {
         contact: 'Kontakt aufnehmen',
         focus: 'KI-Engineering-Capstone im Oktober 2026 abgeschlossen. Jetzt Weiterbildung in Machine Learning Engineering an der neue fische × SPICED Academy und Weiterentwicklung von Demo Radar und DemoLogic.',
         proofHeading: 'Erfahrung aus früheren Rollen',
+        proofContext: 'Die Unternehmensgröße dient als Kontext; die Fallstudien erläutern meinen Beitrag.',
         proof: [
-            ['QA-Organisation', '1 → 20'],
-            ['Produktreichweite', '1,5 Mio.+ tägliche Nutzer'],
-            ['Release-Pipeline', '4 Wochen → 2'],
-            ['Developer-Plattform', '1 Mrd. Downloads pro Monat']
+            ['QA-Organisation', '1 → 20', 'framework'],
+            ['Produktreichweite', '1,5 Mio.+ täglich aktive Nutzer', 'framework'],
+            ['Release-Pipeline', '≈4 → 2 Wochen', 'framework'],
+            ['Developer-Plattform', '≈1 Mrd. Downloads pro Monat', 'developer-platform']
         ]
     };
 
@@ -49,13 +51,14 @@ export default function HeroSection({ language }) {
                 </a>
             </div>
             <div className="mt-12 py-7 border-y border-stone-200 dark:border-zinc-800">
-                <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-300 mb-5">{copy.proofHeading}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-300 mb-2">{copy.proofHeading}</p>
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-5">{copy.proofContext}</p>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-                    {copy.proof.map(([label, value]) => (
-                        <div key={label}>
-                            <p className="font-serif text-2xl text-zinc-900 dark:text-zinc-50 mb-1">{value}</p>
-                            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{label}</p>
-                        </div>
+                    {copy.proof.map(([label, value, project]) => (
+                        <a key={label} href={`/${language}/project/${project}`} onClick={event => navigate(`/project/${project}`, event)} className="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
+                            <p className="font-serif text-2xl text-zinc-900 dark:text-zinc-50 mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{value}</p>
+                            <p className="py-1 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{label}</p>
+                        </a>
                     ))}
                 </div>
             </div>

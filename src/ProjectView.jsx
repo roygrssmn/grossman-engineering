@@ -17,7 +17,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
             </a>
             
             <div className="flex flex-wrap items-center gap-4 mb-6">
-                <span className="text-xs font-semibold px-3 py-1 bg-stone-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 rounded-full">{role}</span>
+                <span className="text-xs font-semibold px-3 py-1 bg-stone-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 rounded-full">{role}{activeProject.company ? `, ${activeProject.company}` : ''}</span>
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                     {language === 'en' ? `${readTime} min read` : `${readTime} Min. Lesezeit`}
                 </span>

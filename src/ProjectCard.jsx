@@ -8,9 +8,9 @@ export default function ProjectCard({ projectKey, project, language, navigate })
     const readTime = estimateReadingTime(localize(project.content, language));
 
     return (
-        <a href={`/${language}/project/${projectKey}`} onClick={(e) => navigate(`/project/${projectKey}`, e)} className="group bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-8 md:p-10 rounded-xl hover:border-zinc-400 dark:hover:border-zinc-500 transition-all cursor-pointer shadow-sm hover:shadow-md grid grid-rows-[auto_auto_1fr_auto] lg:grid-rows-subgrid lg:row-span-4 gap-y-5 h-full">
+        <a href={`/${language}/project/${projectKey}`} onClick={(e) => navigate(`/project/${projectKey}`, e)} className="group bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-8 md:p-10 rounded-xl hover:border-zinc-400 dark:hover:border-zinc-500 transition-all cursor-pointer shadow-sm hover:shadow-md grid grid-rows-[auto_auto_1fr_auto] lg:grid-rows-subgrid lg:row-span-4 gap-y-5 h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
             <p className="text-xs font-semibold tracking-wide uppercase text-zinc-600 dark:text-zinc-300">{eyebrow}</p>
-            <h3 className="font-serif text-2xl leading-snug break-words text-zinc-900 dark:text-zinc-50 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{title}</h3>
+            <h3 className="font-serif text-2xl leading-snug break-words text-zinc-900 dark:text-zinc-50 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{title}</h3>
             <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed pb-3">
                 {summary}
             </p>
@@ -21,7 +21,7 @@ export default function ProjectCard({ projectKey, project, language, navigate })
                     ))}
                 </div>
                 <div className="shrink-0 flex flex-col items-start sm:items-end gap-1">
-                    <span className="text-[13px] font-medium text-zinc-900 dark:text-zinc-50 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center gap-1 whitespace-nowrap">
+                    <span className="text-[13px] font-medium text-zinc-900 dark:text-zinc-50 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors flex items-center gap-1 whitespace-nowrap">
                         {language === 'en' ? 'Read case study' : 'Case Study lesen'}
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </span>

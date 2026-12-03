@@ -62,6 +62,7 @@ export const projectData = {
         }
     },
     framework: {
+        company: 'Wooga',
         title: {
             en: 'Quality Engineering at Scale',
             de: 'Quality Engineering in großem Maßstab'
@@ -111,6 +112,7 @@ export const projectData = {
         content: { en: demoLogicEn, de: demoLogicDe }
     },
     'developer-platform': {
+        company: 'JFrog',
         title: {
             en: 'QA Automation at Platform Scale',
             de: 'QA-Automatisierung im Plattform-Maßstab'
