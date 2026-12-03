@@ -7,9 +7,7 @@ import ProjectView from './ProjectView.jsx';
 import Footer from './Footer.jsx';
 import Modals from './Modals.jsx';
 import NotFoundView from './NotFoundView.jsx';
-import { localize } from './selected_impact/projects.js';
-
-const SITE_URL = 'https://grossman.engineering';
+import { getPageMetadata, SITE_URL } from './pageMetadata.js';
 
 function getInitialPath() {
     const path = window.location.pathname;
@@ -76,33 +74,9 @@ export default function App() {
 
     // SEO: Dynamic Title, Meta Description & Canonical URL
     useEffect(() => {
-        let title = 'Roy Grossman | Engineering & Quality Leader · Applied AI';
-        let desc = 'Engineering and quality leader with 15+ years across software delivery, automation, and people leadership, now applying production discipline to AI.';
-        let ogType = 'website';
-        
-        if (language === 'de') {
-            title = 'Roy Grossman | Engineering & Quality Leader · Angewandte KI';
-            desc = 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Automatisierung und Personalführung – heute mit Fokus auf angewandter KI.';
-        }
+        const metadata = getPageMetadata(routePath, language);
+        const { title, description: desc, type: ogType, isNotFound } = metadata;
 
-        if (routePath === '/archive') {
-            title = language === 'en'
-                ? 'Impact Archive | Roy Grossman'
-                : 'Projektarchiv | Roy Grossman';
-            desc = language === 'en'
-                ? 'Earlier engineering leadership work and technical experiments by Roy Grossman.'
-                : 'Frühere Engineering-Führungsarbeit und technische Experimente von Roy Grossman.';
-        } else if (routePath.startsWith('/project/')) {
-            const key = routePath.replace('/project/', '');
-            if (projectData[key]) {
-                title = `${localize(projectData[key].title, language)} | Roy Grossman`;
-                desc = localize(projectData[key].summary, language);
-                ogType = 'article';
-            }
-        } else if (routePath !== '/') {
-            title = 'Page Not Found | Roy Grossman';
-        }
-        
         document.title = title;
         
         // Helper to safely update or create meta tags
@@ -116,16 +90,17 @@ export default function App() {
             tag.setAttribute('content', content);
         };
         
+        setMetaTag('name', 'robots', isNotFound ? 'noindex, follow' : 'index, follow');
         setMetaTag('name', 'title', title);
         setMetaTag('name', 'description', desc);
         setMetaTag('property', 'og:title', title);
         setMetaTag('property', 'og:description', desc);
         setMetaTag('property', 'og:type', ogType);
-        setMetaTag('property', 'og:url', `${SITE_URL}${currentPath}`);
+        setMetaTag('property', 'og:url', metadata.canonical);
         setMetaTag('property', 'og:image', `${SITE_URL}/og-image.png`);
 
         setMetaTag('name', 'twitter:card', 'summary_large_image');
-        setMetaTag('name', 'twitter:url', `${SITE_URL}${currentPath}`);
+        setMetaTag('name', 'twitter:url', metadata.canonical);
         setMetaTag('name', 'twitter:title', title);
         setMetaTag('name', 'twitter:description', desc);
         setMetaTag('name', 'twitter:image', `${SITE_URL}/og-image.png`);
@@ -136,22 +111,17 @@ export default function App() {
             canonicalLink.setAttribute("rel", "canonical");
             document.head.appendChild(canonicalLink);
         }
-        canonicalLink.setAttribute("href", `${SITE_URL}${currentPath}`);
+        canonicalLink.setAttribute("href", metadata.canonical);
 
-        // Add alternate language tags for SEO
-        const addAlternateLink = (lang, path) => {
-            let link = document.querySelector(`link[hreflang="${lang}"]`);
-            if (!link) {
-                link = document.createElement("link");
-                link.setAttribute("rel", "alternate");
-                link.setAttribute("hreflang", lang);
-                document.head.appendChild(link);
-            }
-            link.setAttribute("href", `${SITE_URL}${path}`);
-        };
-        addAlternateLink('en', `/en${routePath === '/' ? '' : routePath}`);
-        addAlternateLink('de', `/de${routePath === '/' ? '' : routePath}`);
-        addAlternateLink('x-default', `/en${routePath === '/' ? '' : routePath}`);
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+        for (const alternate of metadata.alternates) {
+            const link = document.createElement('link');
+            link.rel = 'alternate';
+            link.hreflang = alternate.language;
+            link.href = alternate.href;
+            document.head.appendChild(link);
+        }
+        if (isNotFound) canonicalLink.remove();
 
     }, [currentPath, language, routePath]);
 
@@ -192,7 +162,7 @@ export default function App() {
         view = 'archive';
     } else if (routePath.startsWith('/project/')) {
         const key = routePath.replace('/project/', '');
-        if (projectData[key]) {
+        if (Object.hasOwn(projectData, key)) {
             activeProject = projectData[key];
             view = 'project';
         } else {
