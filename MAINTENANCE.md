@@ -16,7 +16,15 @@ Security headers are in `public/_headers`. Check them in preview after adding ex
 
 ## Production HTTPS
 
-Wrangler's development HTTP/HTTPS settings do not enforce production HTTPS. Production enforcement remains a separate verification task. HSTS is deferred until that check is complete.
+Public requests checked on December 2026:
+
+- HTTP returned `200 OK`, without an HTTPS redirect, for `/`, `/en`, `/de/privacy` and `/en/project/demo-logic?check=https`.
+- The HTTPS versions returned `200 OK` and passed certificate validation.
+- CSP, `X-Content-Type-Options` and `X-Frame-Options` were present. HSTS was absent.
+
+HTTPS is available but is not enforced on the tested routes. Configure an HTTP-to-HTTPS edge redirect for `grossman.engineering`; Cloudflare documents [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) for this purpose. No Cloudflare account settings were inspected or changed during this check.
+
+After configuring the redirect, repeat the requests. HTTP should redirect to HTTPS, preserving the path and query string, and the final HTTPS response should load without a loop. Wrangler's development HTTP/HTTPS settings do not enforce production HTTPS. HSTS remains deferred until the redirect is verified.
 
 ## Temporary dependency override
 
