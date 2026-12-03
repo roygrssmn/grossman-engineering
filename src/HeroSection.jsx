@@ -2,14 +2,14 @@ export default function HeroSection({ language, navigate }) {
     const copy = language === 'en' ? {
         eyebrow: 'Roy Grossman · Berlin · Engineering & Quality Leader · Applied AI',
         headline: 'I build software and the teams behind it.',
-        introduction: 'Engineering and quality leader with 15+ years of experience growing teams and improving software delivery. Today I also build and operate AI-enabled products. Through Demo Radar and DemoLogic, I connect model evaluation, software architecture, and production delivery—with the same attention to evidence, ownership, and failure handling that shapes my leadership work.',
+        introduction: 'Engineering and quality leader with 15+ years in software delivery, quality engineering, and automation. Today I also build and operate AI-enabled products. Through Demo Radar and DemoLogic, I connect model evaluation, software architecture, and production delivery—with the same attention to evidence, ownership, and failure handling that shapes my leadership work.',
         work: 'View selected work',
         contact: 'Get in touch',
         focus: 'Continuing the AI Engineering course at neue fische × SPICED Academy, with expected completion in February 2027, while developing Demo Radar and DemoLogic.',
         proofHeading: 'Experience across previous roles',
-        proofContext: 'Company scale provides context; the case studies explain my contribution.',
+        proofContext: 'The user and download figures describe the products. The case studies explain my contribution.',
         proof: [
-            ['QA organisation', '1 → 20', 'framework'],
+            ['QA organization', '1 → 20', 'framework'],
             ['Product reach', '1.5M+ daily active users', 'framework'],
             ['Release pipeline', '≈4 → 2 weeks', 'framework'],
             ['Developer platform scale', '≈1B monthly downloads', 'developer-platform']
@@ -17,12 +17,12 @@ export default function HeroSection({ language, navigate }) {
     } : {
         eyebrow: 'Roy Grossman · Berlin · Engineering- & Quality-Leader · Angewandte KI',
         headline: 'Ich entwickle Software und baue die Teams dahinter auf.',
-        introduction: 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung im Teamaufbau und in der Softwareentwicklung. Heute entwickle und betreibe ich auch Produkte mit KI-Funktionen. Mit Demo Radar und DemoLogic verbinde ich Modellevaluation, Softwarearchitektur und Produktivbetrieb – mit demselben Blick auf belastbare Ergebnisse, klare Verantwortung und den Umgang mit Fehlern wie in meiner Führungsarbeit.',
+        introduction: 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Quality Engineering und Automatisierung. Heute entwickle und betreibe ich auch Produkte mit KI-Funktionen. Mit Demo Radar und DemoLogic verbinde ich Modellevaluation, Softwarearchitektur und Produktivbetrieb – mit demselben Blick auf belastbare Ergebnisse, klare Verantwortung und den Umgang mit Fehlern wie in meiner Führungsarbeit.',
         work: 'Ausgewählte Projekte',
         contact: 'Kontakt aufnehmen',
         focus: 'Weiterbildung in KI-Engineering an der neue fische × SPICED Academy mit geplantem Abschluss im Februar 2027 und Weiterentwicklung von Demo Radar und DemoLogic.',
         proofHeading: 'Erfahrung aus früheren Rollen',
-        proofContext: 'Die Unternehmensgröße dient als Kontext; die Fallstudien erläutern meinen Beitrag.',
+        proofContext: 'Die Nutzer- und Downloadzahlen beziehen sich auf die Produkte. Die Fallstudien erläutern meinen Beitrag.',
         proof: [
             ['QA-Organisation', '1 → 20', 'framework'],
             ['Produktreichweite', '1,5 Mio.+ täglich aktive Nutzer', 'framework'],

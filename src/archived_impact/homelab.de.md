@@ -14,7 +14,7 @@ Das Lab ermöglicht mir außerdem, lokale und gehostete KI-Optionen zu vergleich
 
 Wer den vollständigen Stack besitzt, besitzt auch jeden Fehler. Automatisierung kann wiederholte Arbeit reduzieren, doch jede zusätzliche Schicht bringt eine weitere Abhängigkeit, die verstanden, aktualisiert und wiederhergestellt werden muss.
 
-Die wichtigste Erkenntnis ist Zurückhaltung: Das beste Self-Hosting-System ist nicht das mit den meisten Komponenten, sondern das, das ich bei einem Fehler noch erklären und wiederherstellen kann.
+Ich habe gelernt, das System überschaubar zu halten, damit ich Fehler erklären und den Betrieb wiederherstellen kann.
 
 > ### Persönliche Notiz
 >

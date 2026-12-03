@@ -11,8 +11,8 @@ export function getPageMetadata(routePath, language) {
     const isNotFound = !pagePaths.includes(path);
     let title = de ? 'Roy Grossman | Engineering & Quality Leader · Angewandte KI' : 'Roy Grossman | Engineering & Quality Leader · Applied AI';
     let description = de
-        ? 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Automatisierung und Personalführung – heute mit Fokus auf angewandter KI.'
-        : 'Engineering and quality leader with 15+ years across software delivery, automation, and people leadership, now applying production discipline to AI.';
+        ? 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Quality Engineering und Automatisierung, heute auch mit Fokus auf KI-Produkte.'
+        : 'Engineering and quality leader with 15+ years in software delivery, quality engineering, and automation, now building AI-enabled products.';
     if (path === '/archive') {
         title = de ? 'Projektarchiv | Roy Grossman' : 'Impact Archive | Roy Grossman';
         description = de ? 'Frühere Engineering-Führungsarbeit und technische Experimente von Roy Grossman.' : 'Earlier engineering leadership work and technical experiments by Roy Grossman.';

@@ -40,7 +40,7 @@ export const projectData = {
         tags: [
             { en: 'Product Architecture', de: 'Produktarchitektur' },
             { en: 'Applied AI', de: 'Angewandte KI' },
-            { en: 'Reliable Operations', de: 'Zuverlässiger Betrieb' }
+            { en: 'Geospatial Data', de: 'Geodaten' }
         ],
         links: [
             {
@@ -53,8 +53,8 @@ export const projectData = {
             }
         ],
         summary: {
-            en: 'A civic-information platform I designed, built and operate—from geospatial data and architecture to delivery and support.',
-            de: 'Ich konzipiere, entwickle und betreibe eine Plattform für öffentliche Versammlungsdaten – von Geodaten und Architektur bis zu Auslieferung und Support.'
+            en: 'I designed, built and operate Demo Radar, a platform for Berlin demonstration data. I own the architecture, delivery, quality, and operations.',
+            de: 'Ich habe Demo Radar konzipiert und entwickelt und betreibe die Plattform für Berliner Versammlungsdaten. Ich verantworte Architektur, Delivery, Qualität und Betrieb.'
         },
         content: {
             en: demoRadarEn,
@@ -124,8 +124,8 @@ export const projectData = {
         tags: ['Test Automation', 'DevOps', 'Quality at Scale'],
         links: [],
         summary: {
-            en: 'QA technical leadership, test strategy, and automation in a developer-platform environment serving roughly 1B monthly downloads across 20 package formats.',
-            de: 'Technische QA-Führung, Teststrategie und Automatisierung in einer Developer-Plattform mit rund einer Milliarde Downloads pro Monat über 20 Paketformate.'
+            en: 'The platform served roughly one billion downloads a month across 20 package formats. I built frontend and backend test automation and trained colleagues outside QA to run the tests.',
+            de: 'Über die Plattform liefen rund eine Milliarde Downloads pro Monat für Softwarepakete in 20 Formaten. Ich automatisierte Frontend- und Backend-Tests und schulte Kolleginnen und Kollegen außerhalb der QA darin, die Tests selbst auszuführen.'
         },
         content: {
             en: jfrogEn,

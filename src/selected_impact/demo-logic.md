@@ -2,7 +2,7 @@
 
 I designed and deployed DemoLogic to support the back-office workflows of Demo Radar, my independent civic-information product. I compared models and providers and measured suggestion quality and review effort.
 
-The service suggests topic tags and prepares German daily briefing drafts. Demo Radar handles staff review, translation, and publication.
+The service suggests topic tags and prepares German daily briefing drafts. Demo Radar handles review, translation, and publication.
 
 ## Comparing models and providers
 
@@ -22,24 +22,24 @@ In the documented deployment, Qwen on Hetzner supplied suggestions and Gemini wa
 
 Fast inference does not establish that a workflow saves time. I ran a **20-case practical trial** comparing manual tagging with reviewing prepared AI suggestions, recording active review time, corrections, and unresolved cases separately from model response time.
 
-The small, different batches and possible learning effects did not establish reliable staff time savings. That finding matters: a useful service must be judged by completed work and review effort as well as model quality. The [trial report](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/practical-trial.md) preserves the outcome.
+The small, different batches and possible learning effects did not establish reliable time savings. That finding matters: a useful service must be judged by completed work and review effort as well as model quality. The [trial report](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/practical-trial.md) preserves the outcome.
 
 ## From experiments to an integrated service
 
-I deployed DemoLogic as a private, authenticated service alongside Demo Radar. It validates requests and responses, saves answers and usage, and retains recovery state across restarts. Stable request identities allow saved answers to be retrieved without another model call; uncertain outcomes pause work for investigation.
+I deployed DemoLogic as a private, authenticated service alongside Demo Radar. It validates requests and responses, saves answers and usage, and retains recovery state across restarts. Stable request identities allow saved answers to be retrieved without another model call. Uncertain outcomes pause work for investigation.
 
-Demo Radar owns event selection, staff permissions, background jobs, and publication. DemoLogic owns inference and draft preparation. Staff approve suggestions before publication. This boundary keeps model changes separate from application permissions and editorial decisions.
+Demo Radar owns event selection, staff permissions, background jobs, and publication. DemoLogic owns inference and draft preparation. Suggestions are reviewed before publication. This boundary keeps model changes separate from application permissions and editorial decisions.
 
 ## Public code and reproducibility
 
 The [public repository](https://github.com/demo-radar/demo-radar-logic) includes service code, notebooks, methodology, and aggregate results. Its [synthetic API walkthrough](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/reproducibility.md) checks authentication, suggestions, draft preparation, saved-answer replay, and restart recovery without provider credentials or private data.
 
-The walkthrough demonstrates software behaviour. Reproducing the research scores requires the private dataset, reference labels, and saved model responses.
+The walkthrough demonstrates software behavior. Reproducing the research scores requires the private dataset, reference labels, and saved model responses.
 
 > ### Project context
 >
-> * **Service status:** Private AI service supporting Demo Radar’s staff-review workflow
+> * **Service status:** Private AI service supporting Demo Radar’s review workflow
 > * **Context:** Independent project developed during my AI Engineering course at neue fische × SPICED Academy
-> * **Delivery:** Private AI service integrated with Demo Radar; staff approval retained
+> * **Delivery:** Private AI service integrated with Demo Radar with human review
 > * **Code and evaluation:** [Public repository and reports](https://github.com/demo-radar/demo-radar-logic)
 > * **Related work:** [Demo Radar: product, architecture, and operations](/en/project/demo-radar)

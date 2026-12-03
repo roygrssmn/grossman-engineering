@@ -1,14 +1,15 @@
 ## The context
 
-At JFrog, I worked as a QA technical lead in a developer-platform environment serving roughly one billion downloads per month and holding about 800,000 packages across 20 formats.
+At JFrog, I worked as a QA and Automation Technical Lead on Bintray, a developer platform serving roughly one billion downloads per month and holding about 800,000 packages across 20 formats.
 
-That breadth made QA and automation difficult in a very specific way: a change could behave correctly for one package ecosystem and still break compatibility, metadata, permissions, or client behaviour somewhere else.
+That breadth made QA and automation difficult in a very specific way: a change could behave correctly for one package ecosystem and still break compatibility, metadata, permissions, or client behavior somewhere else.
 
 ## What my work centered on
 
-My role centered on quality strategy and test automation rather than DevOps ownership:
+My work covered quality strategy and hands-on test automation:
 
-- Set direction for test architecture and automated coverage
+- Built visual, integration, and end-to-end tests for the frontend and backend across deployment environments
+- Trained colleagues outside QA to run automated tests independently
 - Helped teams reason about risk across package formats and platform changes
 - Connected test results with release decisions and production feedback
 - Used on-call experience to bring real failure modes back into the test strategy

@@ -34,7 +34,7 @@ export default function LegalView({ page, language, navigate }) {
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">2. Data Controller</h2>
                             <p>{contactInfo.legalName}<br/>{contactInfo.street}<br/>{contactInfo.zipCity}<br/>{contactInfo.email}</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">3. Website Provision and Hosting</h2>
-                            <p>We host our website using Cloudflare Workers. The provider is Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (hereinafter: Cloudflare).</p>
+                            <p>This website is hosted on Cloudflare Workers. The provider is Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (Cloudflare).</p>
                             <p>Cloudflare processes connection and request data to deliver and protect this website. This may include your IP address, requested URLs, and technical information about your browser. This hosting-related processing is separate from Web Analytics.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">4. Cloudflare Web Analytics</h2>
                             <p>The website loads a JavaScript beacon from Cloudflare to report page-view and performance metrics. According to Cloudflare, Web Analytics does not use cookies or local storage for analytics and does not fingerprint individual visitors.</p>
@@ -42,7 +42,7 @@ export default function LegalView({ page, language, navigate }) {
                             <p>More information is available in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">Cloudflare’s Privacy Policy</a>.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">5. Language and Display Preferences</h2>
                             <p>The website saves your language (English or German) and display mode (light or dark) in your browser’s local storage so they can be restored on later visits. These values are used for presentation preferences, not visitor tracking or analytics.</p>
-                            <p>The website sets no expiry for these preferences. They remain until replaced or cleared by you or your browser. You can change them using the language and display controls, or remove them by clearing this website’s stored data in your browser settings. If storage is unavailable, the controls still work for the current visit, but your choices may not be remembered.</p>
+                            <p>The website sets no expiration date for these preferences. They remain until replaced or cleared by you or your browser. You can change them using the language and display controls, or remove them by clearing this website’s stored data in your browser settings. If storage is unavailable, the controls still work for the current visit, but your choices may not be remembered.</p>
                         </>
                     ) : (
                         <>
@@ -51,7 +51,7 @@ export default function LegalView({ page, language, navigate }) {
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">2. Verantwortliche Stelle</h2>
                             <p>{contactInfo.legalName}<br/>{contactInfo.street}<br/>{contactInfo.zipCity}<br/>{contactInfo.email}</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">3. Bereitstellung der Website und Hosting</h2>
-                            <p>Wir hosten unsere Website mit Cloudflare Workers. Anbieter ist Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (nachfolgend: Cloudflare).</p>
+                            <p>Diese Website wird auf Cloudflare Workers gehostet. Anbieter ist Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (Cloudflare).</p>
                             <p>Cloudflare verarbeitet Verbindungs- und Anfragedaten, um diese Website bereitzustellen und zu schützen. Dazu können Ihre IP-Adresse, angeforderte URLs und technische Informationen über Ihren Browser gehören. Diese Verarbeitung für das Hosting ist von Web Analytics getrennt.</p>
                             <h2 className="font-medium text-lg mt-6 mb-2 text-zinc-900 dark:text-zinc-50">4. Cloudflare Web Analytics</h2>
                             <p>Die Website lädt ein JavaScript-Beacon von Cloudflare, das Seitenaufrufe und Leistungsdaten übermittelt. Laut Cloudflare verwendet Web Analytics für die Analyse weder Cookies noch lokalen Speicher und erstellt keine individuellen Besucher-Fingerabdrücke (Fingerprinting).</p>

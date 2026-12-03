@@ -1,6 +1,6 @@
 const content = {
     en: {
-        heading: 'Engineering projects',
+        heading: 'Machine learning course projects',
         context: 'Machine Learning Engineering · Course project',
         title: 'From a notebook to a tested application',
         summary: 'I refactored a course house-price notebook into a reusable Python package, a FastAPI service and a Streamlit interface.',
@@ -10,7 +10,7 @@ const content = {
         stack: 'Technologies',
     },
     de: {
-        heading: 'Engineering-Projekte',
+        heading: 'Kursprojekte im Machine Learning',
         context: 'Machine Learning Engineering · Kursprojekt',
         title: 'Vom Notebook zur getesteten Anwendung',
         summary: 'Ich habe ein im Kurs bereitgestelltes Notebook zur Hauspreisvorhersage in ein wiederverwendbares Python-Paket, einen FastAPI-Service und eine Streamlit-Oberfläche überführt.',

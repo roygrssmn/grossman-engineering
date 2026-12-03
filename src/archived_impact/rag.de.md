@@ -19,9 +19,9 @@ Mein Beitrag war die Leitung des PoC sowie die Untersuchung von Retrieval-Qualit
 
 ## Erkenntnisse und Grenzen
 
-Wir stießen auf inkonsistentes Retrieval und Halluzinationen, die sich mit den verfügbaren Werkzeugen nicht zuverlässig begrenzen ließen. Der Prototyp überzeugte, wenn er funktionierte; seine Fehler waren jedoch schwer vorherzusagen und zu erklären.
+Wir stießen auf inkonsistentes Retrieval und Halluzinationen, die sich mit den verfügbaren Werkzeugen nicht zuverlässig begrenzen ließen. Der Prototyp überzeugte, wenn er funktionierte. Seine Fehler waren jedoch schwer vorherzusagen und zu erklären.
 
-Das Ergebnis war eine explorative Bewertung des Potenzials und seiner Zuverlässigkeitsgrenzen. Ich ordne die Arbeit als PoC-Erfahrung ein; sie belegt kein produktiv eingesetztes RAG-System und keine Nutzung im Produktionsbetrieb.
+Das Ergebnis war eine explorative Bewertung des Potenzials und seiner Zuverlässigkeitsgrenzen. Ich ordne die Arbeit als PoC-Erfahrung ein. Sie belegt kein produktiv eingesetztes RAG-System und keine Nutzung im Produktionsbetrieb.
 
 > ### PoC-Spezifikationen
 >

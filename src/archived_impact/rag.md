@@ -1,4 +1,4 @@
-## The Backstory
+## The context
 
 In 2024, the potential of Retrieval-Augmented Generation was clear, but the implementation patterns were still immature. I led a proof of concept to explore how AI could work with internal technical documentation.
 
@@ -21,11 +21,11 @@ My contribution was leading the PoC and examining retrieval quality, source grou
 
 We encountered inconsistent retrieval and hallucinations that the available tooling could not reliably mitigate. The prototype was convincing when it worked, but the failures were difficult to predict and explain.
 
-The outcome was an exploratory assessment of the opportunity and its reliability limits. I present it as PoC experience; it does not establish a deployed RAG system or production adoption.
+The outcome was an exploratory assessment of the opportunity and its reliability limits. This was a proof of concept. It was not deployed to production.
 
 > ### PoC specifications
 >
-> * **Type:** Proof of concept, Exploratory Concepts
+> * **Type:** Proof of concept
 > * **Model:** OpenAI GPT-4
 > * **Data source:** Google Workspace technical documentation
 > * **Orchestration:** Dify

@@ -106,13 +106,13 @@ export default function App() {
         setMetaTag('property', 'og:description', desc);
         setMetaTag('property', 'og:type', ogType);
         setMetaTag('property', 'og:url', metadata.canonical);
-        setMetaTag('property', 'og:image', `${SITE_URL}/og-image.png`);
+        setMetaTag('property', 'og:image', `${SITE_URL}/og-image-v2.png`);
 
         setMetaTag('name', 'twitter:card', 'summary_large_image');
         setMetaTag('name', 'twitter:url', metadata.canonical);
         setMetaTag('name', 'twitter:title', title);
         setMetaTag('name', 'twitter:description', desc);
-        setMetaTag('name', 'twitter:image', `${SITE_URL}/og-image.png`);
+        setMetaTag('name', 'twitter:image', `${SITE_URL}/og-image-v2.png`);
 
         let canonicalLink = document.querySelector("link[rel='canonical']");
         if (!canonicalLink) {

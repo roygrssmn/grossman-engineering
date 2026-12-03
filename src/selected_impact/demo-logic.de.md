@@ -8,7 +8,7 @@ Der Service schlägt Themen-Tags vor und erstellt deutsche Tagesberichtsentwürf
 
 Ich verglich Keyword- und Regex-Regeln, TF-IDF-Klassifikatoren mit logistischer Regression, mehrsprachige NLI und gehostete Sprachmodelle. Zu den gehosteten Experimenten gehörten GPT-OSS über Groq, Qwen über Hetzner und Gemini über Google. Modell und Anbieter wurden getrennt dokumentiert, zusammen mit Einstellungen, Antwortzeit und geschätzten Kosten.
 
-Wiederkehrende Veranstaltungsgruppen blieben bei der Datenaufteilung zusammen, um Leakage zu reduzieren. Ich maß Präzision, Recall, Vorschlagsabdeckung und die vollständige Übereinstimmung der Tag-Sets. Fehler und Enthaltungen blieben sichtbar. Referenzprüfung und Modell-Tuning fanden in getrennten Phasen statt; ihre Grenzen wurden dokumentiert.
+Wiederkehrende Veranstaltungsgruppen blieben bei der Datenaufteilung zusammen, um Leakage zu reduzieren. Ich maß Präzision, Recall, Vorschlagsabdeckung und die vollständige Übereinstimmung der Tag-Sets. Fehler und Enthaltungen blieben sichtbar. Referenzprüfung und Modell-Tuning fanden in getrennten Phasen statt. Ihre Grenzen wurden dokumentiert.
 
 ## Wie die Ergebnisse meine Entscheidungen geprägt haben
 
@@ -16,7 +16,7 @@ Im ursprünglichen **Finalvergleich mit 121 Veranstaltungsgruppen** lag der F1-W
 
 Nach weiterer Entwicklung der Bewertungsrichtlinie erreichte Qwen in einer separaten **Prüfung mit 34 neuen Fällen 87,0 % Präzision und 73,4 % Recall**, Gemini **87,5 % Präzision und 76,6 % Recall**. Beide erreichten 97,1 % Abdeckung, verfehlten aber das Recall-Ziel. Es handelt sich um getrennte Studien, keine durchgehende Verbesserungskurve. Die Referenzen stammen von einer Person und erforderten teilweise Interpretation oder zusätzlichen Kontext.
 
-In der dokumentierten Bereitstellung lieferte Qwen über Hetzner Vorschläge; Gemini war im Produktivbetrieb deaktiviert. Die menschliche Freigabe blieb erhalten. Die [Evaluationsberichte](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) erläutern Ergebnisse und Grenzen.
+In der dokumentierten Bereitstellung lieferte Qwen über Hetzner Vorschläge. Gemini war im Produktivbetrieb deaktiviert. Die menschliche Freigabe blieb erhalten. Die [Evaluationsberichte](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) erläutern Ergebnisse und Grenzen.
 
 ## Produktivität und Qualität messen
 
@@ -26,9 +26,9 @@ Die kleinen, unterschiedlichen Fallgruppen und mögliche Lerneffekte ließen kei
 
 ## Von Experimenten zum integrierten Service
 
-Ich habe DemoLogic als privaten, authentifizierten Service neben Demo Radar bereitgestellt. Er validiert Anfragen und Antworten, speichert Ergebnisse und Nutzungsdaten und erhält den Wiederherstellungszustand über Neustarts hinweg. Stabile Anfragekennungen ermöglichen den Abruf gespeicherter Antworten ohne erneuten Modellaufruf; bei unklarem Ausgang pausiert die Verarbeitung zur Prüfung.
+Ich habe DemoLogic als privaten, authentifizierten Service neben Demo Radar bereitgestellt. Er validiert Anfragen und Antworten, speichert Ergebnisse und Nutzungsdaten und erhält den Wiederherstellungszustand über Neustarts hinweg. Stabile Anfragekennungen ermöglichen den Abruf gespeicherter Antworten ohne erneuten Modellaufruf. Bei unklarem Ausgang pausiert die Verarbeitung zur Prüfung.
 
-Demo Radar verantwortet Veranstaltungsauswahl, Berechtigungen, Hintergrundaufgaben und Veröffentlichung. DemoLogic übernimmt Inferenz und Entwurfserstellung. Mitarbeitende geben Vorschläge vor der Veröffentlichung frei. So bleiben Modelländerungen von Anwendungsberechtigungen und redaktionellen Entscheidungen getrennt.
+Demo Radar verantwortet Veranstaltungsauswahl, Berechtigungen, Hintergrundaufgaben und Veröffentlichung. DemoLogic übernimmt Inferenz und Entwurfserstellung. Vorschläge werden vor der Veröffentlichung geprüft und freigegeben. So bleiben Modelländerungen von Anwendungsberechtigungen und redaktionellen Entscheidungen getrennt.
 
 ## Öffentlicher Code und Reproduzierbarkeit
 
@@ -38,8 +38,8 @@ Der Durchlauf demonstriert Softwareverhalten. Zur Reproduktion der Forschungswer
 
 > ### Projektkontext
 >
-> * **Servicestatus:** Privater KI-Service für den Prüfworkflow der Mitarbeitenden in Demo Radar
+> * **Servicestatus:** Privater KI-Service für den Prüfworkflow in Demo Radar
 > * **Hintergrund:** Eigenständiges Projekt, entstanden während meiner KI-Engineering-Weiterbildung an der neue fische × SPICED Academy
-> * **Umsetzung:** Privater KI-Service in Demo Radar; menschliche Freigabe bleibt erhalten
+> * **Umsetzung:** Privater KI-Service in Demo Radar mit menschlicher Freigabe
 > * **Code und Evaluation:** [Öffentliches Repository und Berichte](https://github.com/demo-radar/demo-radar-logic)
 > * **Verwandte Arbeit:** [Demo Radar: Produkt, Architektur und Betrieb](/de/project/demo-radar)
