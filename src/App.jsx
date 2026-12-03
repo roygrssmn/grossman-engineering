@@ -8,23 +8,21 @@ import Footer from './Footer.jsx';
 import LegalView from './LegalView.jsx';
 import NotFoundView from './NotFoundView.jsx';
 import { getPageMetadata, SITE_URL } from './pageMetadata.js';
+import { readSavedLanguage, readSavedDarkMode, savePreference } from './preferences.js';
 
 function getInitialPath() {
     const path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
     if (parts[0] === 'en' || parts[0] === 'de') return path;
 
-    const preferredLanguage = localStorage.getItem('language') || 'en';
+    const preferredLanguage = readSavedLanguage();
     const localizedPath = `/${preferredLanguage}${path === '/' ? '' : path}`;
     window.history.replaceState({}, '', localizedPath);
     return localizedPath;
 }
 
 export default function App() {
-    const [isDarkMode, setIsDarkMode] = useState(() => {
-        const saved = localStorage.getItem('darkMode');
-        return saved !== null ? JSON.parse(saved) : true;
-    });
+    const [isDarkMode, setIsDarkMode] = useState(readSavedDarkMode);
 
     const [currentPath, setCurrentPath] = useState(getInitialPath);
 
@@ -33,7 +31,7 @@ export default function App() {
         if (parts[0] === 'en' || parts[0] === 'de') {
             return parts[0];
         }
-        return localStorage.getItem('language') || 'en';
+        return readSavedLanguage();
     });
 
     useEffect(() => {
@@ -55,11 +53,11 @@ export default function App() {
         } else {
             document.documentElement.classList.remove('dark');
         }
-        localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
+        savePreference('darkMode', String(isDarkMode));
     }, [isDarkMode]);
 
     useEffect(() => {
-        localStorage.setItem('language', language);
+        savePreference('language', language);
         document.documentElement.lang = language;
     }, [language]);
 

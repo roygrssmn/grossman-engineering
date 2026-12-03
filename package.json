@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "test": "node --test scripts/pages.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "pretest": "npm run build"
   },
   "dependencies": {
