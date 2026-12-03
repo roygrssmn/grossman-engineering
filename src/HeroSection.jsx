@@ -9,10 +9,10 @@ export default function HeroSection({ language, navigate }) {
         proofHeading: 'Experience across previous roles',
         proofContext: 'The user and download figures describe the products. The case studies explain my contribution.',
         proof: [
-            ['QA organization', '1 → 20', 'framework'],
-            ['Product reach', '1.5M+ daily active users', 'framework'],
-            ['Release pipeline', '≈4 → 2 weeks', 'framework'],
-            ['Developer platform scale', '≈1B monthly downloads', 'developer-platform']
+            ['QA organization', '1 → 20', 'people', 'framework'],
+            ['Product reach', '1.5M+', 'daily active users', 'framework'],
+            ['Release pipeline', '≈4 → 2', 'weeks', 'framework'],
+            ['Developer platform scale', '≈1B', 'monthly downloads', 'developer-platform']
         ]
     } : {
         eyebrow: 'Roy Grossman · Berlin · Engineering- & Quality-Leader · Angewandte KI',
@@ -24,19 +24,19 @@ export default function HeroSection({ language, navigate }) {
         proofHeading: 'Erfahrung aus früheren Rollen',
         proofContext: 'Die Nutzer- und Downloadzahlen beziehen sich auf die Produkte. Die Fallstudien erläutern meinen Beitrag.',
         proof: [
-            ['QA-Organisation', '1 → 20', 'framework'],
-            ['Produktreichweite', '1,5 Mio.+ täglich aktive Nutzer', 'framework'],
-            ['Release-Pipeline', '≈4 → 2 Wochen', 'framework'],
-            ['Developer-Plattform', '≈1 Mrd. Downloads pro Monat', 'developer-platform']
+            ['QA-Organisation', '1 → 20', 'Personen', 'framework'],
+            ['Produktreichweite', '1,5 Mio.+', 'täglich aktive Nutzer', 'framework'],
+            ['Release-Pipeline', '≈4 → 2', 'Wochen', 'framework'],
+            ['Developer-Plattform', '≈1 Mrd.', 'Downloads pro Monat', 'developer-platform']
         ]
     };
 
     return (
-        <header className="max-w-5xl mb-20 md:mb-32 mt-12">
+        <header className="max-w-5xl mb-20 md:mb-32 mt-8 md:mt-12">
             <p className="text-sm font-medium tracking-wide text-zinc-600 dark:text-zinc-300 uppercase mb-4">
                 {copy.eyebrow}
             </p>
-            <h1 tabIndex={-1} className={`font-serif text-4xl sm:text-5xl ${language === 'de' ? 'md:text-[clamp(2.5rem,5vw,4.25rem)]' : 'md:text-6xl lg:text-7xl'} leading-[1.08] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words ${language === 'de' ? 'hyphens-auto' : 'hyphens-none'}`}>
+            <h1 tabIndex={-1} className={`font-serif text-4xl sm:text-5xl ${language === 'de' ? 'md:text-[clamp(2.5rem,5vw,4.25rem)]' : 'md:text-6xl lg:text-7xl'} leading-[1.08] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words hyphens-none text-balance`}>
                 {copy.headline}
             </h1>
             <p className="text-xl text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-3xl">
@@ -54,9 +54,10 @@ export default function HeroSection({ language, navigate }) {
                 <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-300 mb-2">{copy.proofHeading}</p>
                 <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-5">{copy.proofContext}</p>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-                    {copy.proof.map(([label, value, project]) => (
+                    {copy.proof.map(([label, value, unit, project]) => (
                         <a key={label} href={`/${language}/project/${project}`} onClick={event => navigate(`/project/${project}`, event)} className="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
                             <p className="font-serif text-2xl text-zinc-900 dark:text-zinc-50 mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{value}</p>
+                            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-2">{unit}</p>
                             <p className="py-1 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{label}</p>
                         </a>
                     ))}
