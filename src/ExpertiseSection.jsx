@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { competenciesData } from './areas_of_expertise/competencies.js';
 import { BrainCircuit, Layers, Users } from 'lucide-react';
 
@@ -11,32 +11,7 @@ function CompetencyIcon({ id }) {
 
 export default function ExpertiseSection({ language }) {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [scrollCount, setScrollCount] = useState(0);
-    const [isAutoPlay, setIsAutoPlay] = useState(true);
     const scrollContainerRef = useRef(null);
-
-    useEffect(() => {
-        if (!isAutoPlay || scrollCount >= 6) return;
-
-        const interval = setInterval(() => {
-            setCurrentIndex(prevIndex => {
-                const nextIndex = (prevIndex + 1) % competenciesData.length;
-                if (nextIndex === 0) {
-                    setScrollCount(prev => prev + 1);
-                }
-                if (scrollContainerRef.current) {
-                    const itemWidth = scrollContainerRef.current.children[0]?.offsetWidth || 0;
-                    scrollContainerRef.current.scrollTo({
-                        left: itemWidth * nextIndex,
-                        behavior: 'smooth'
-                    });
-                }
-                return nextIndex;
-            });
-        }, 5000);
-
-        return () => clearInterval(interval);
-    }, [scrollCount, isAutoPlay]);
 
     const handleScroll = () => {
         if (scrollContainerRef.current) {
@@ -58,8 +33,6 @@ export default function ExpertiseSection({ language }) {
                 <div 
                     ref={scrollContainerRef} 
                     onScroll={handleScroll} 
-                    onTouchStart={() => setIsAutoPlay(false)}
-                    onMouseDown={() => setIsAutoPlay(false)}
                     className="overflow-x-auto snap-x snap-mandatory flex pb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 >
                     {competenciesData.map(comp => (
@@ -80,18 +53,18 @@ export default function ExpertiseSection({ language }) {
                         <button
                             key={idx}
                             onClick={() => {
-                                setIsAutoPlay(false);
                                 setCurrentIndex(idx);
                                 if (scrollContainerRef.current) {
                                     const itemWidth = scrollContainerRef.current.children[0]?.offsetWidth || 0;
                                     scrollContainerRef.current.scrollTo({
                                         left: itemWidth * idx,
-                                        behavior: 'smooth'
+                                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                                     });
                                 }
                             }}
-                            aria-label={`Go to slide ${idx + 1}`}
-                            className={`w-2 h-2 rounded-full transition-colors ${
+                            aria-label={language === 'en' ? `Go to slide ${idx + 1}` : `Zu Folie ${idx + 1}`}
+                            aria-current={currentIndex === idx ? 'true' : undefined}
+                            className={`carousel-dot rounded-full transition-colors ${
                                 currentIndex === idx 
                                     ? 'bg-zinc-800 dark:bg-zinc-200' 
                                     : 'bg-zinc-300 dark:bg-zinc-700'

@@ -10,20 +10,20 @@ export default function ProjectView({ activeProject, navigate, language }) {
     const readTime = estimateReadingTime(content);
 
     return (
-        <main className="flex-grow flex-col pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
+        <main id="main-content" tabIndex={-1} className="flex-grow flex-col pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
             <a href={`/${language}`} onClick={(e) => navigate('/', e)} className="mb-12 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors flex items-center gap-2 group w-fit">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-1 transition-transform"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
                 {language === 'en' ? 'Back to overview' : 'Zurück zur Übersicht'}
             </a>
             
             <div className="flex flex-wrap items-center gap-4 mb-6">
-                <span className="text-xs font-semibold px-3 py-1 bg-stone-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 rounded-full">{role}</span>
+                <span className="text-xs font-semibold px-3 py-1 bg-stone-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 rounded-full">{role}{activeProject.company ? `, ${activeProject.company}` : ''}</span>
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                     {language === 'en' ? `${readTime} min read` : `${readTime} Min. Lesezeit`}
                 </span>
             </div>
             
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50">{title}</h1>
+            <h1 tabIndex={-1} className={`font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words ${language === 'de' ? 'hyphens-auto' : ''}`}>{title}</h1>
             
             <div className="flex flex-wrap gap-2 mb-12 border-b border-stone-200 dark:border-zinc-800 pb-12">
                 {activeProject.tags.map(tag => (
@@ -41,6 +41,10 @@ export default function ProjectView({ activeProject, navigate, language }) {
                         p: ({ node, ...props }) => {
                             void node;
                             return <p className="mb-4" {...props} />;
+                        },
+                        img: ({ node, alt, ...props }) => {
+                            void node;
+                            return <img alt={alt ?? ''} loading="lazy" decoding="async" className="block w-full h-auto rounded-lg border border-stone-200 dark:border-zinc-700 bg-white mb-3" {...props} />;
                         },
                         h3: ({ node, ...props }) => {
                             void node;
@@ -65,7 +69,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
                                             navigate(internalPath, event);
                                         }
                                     } : undefined}
-                                    className="font-medium underline underline-offset-4 text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400"
+                                    className="font-medium underline underline-offset-4 text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 focus-visible:text-blue-600 dark:focus-visible:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
                                     {...props}
                                 />
                             );

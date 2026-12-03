@@ -2,6 +2,8 @@ import demoRadarEn from './demo-radar.md?raw';
 import demoRadarDe from './demo-radar.de.md?raw';
 import demoLogicEn from './demo-logic.md?raw';
 import demoLogicDe from './demo-logic.de.md?raw';
+import openshellEn from './openshell.md?raw';
+import openshellDe from './openshell.de.md?raw';
 import frameworkEn from './framework.md?raw';
 import frameworkDe from './framework.de.md?raw';
 import jfrogEn from './jfrog.md?raw';
@@ -40,7 +42,7 @@ export const projectData = {
         tags: [
             { en: 'Product Architecture', de: 'Produktarchitektur' },
             { en: 'Applied AI', de: 'Angewandte KI' },
-            { en: 'Reliable Operations', de: 'Zuverlässiger Betrieb' }
+            { en: 'Geospatial Data', de: 'Geodaten' }
         ],
         links: [
             {
@@ -53,8 +55,8 @@ export const projectData = {
             }
         ],
         summary: {
-            en: 'A civic-information platform I designed, built and operate—from geospatial data and architecture to delivery and support.',
-            de: 'Ich konzipiere, entwickle und betreibe eine Plattform für öffentliche Versammlungsdaten – von Geodaten und Architektur bis zu Auslieferung und Support.'
+            en: 'I designed, built and operate Demo Radar, a platform for Berlin demonstration data. I own the architecture, delivery, quality, and operations.',
+            de: 'Ich habe Demo Radar konzipiert und entwickelt und betreibe die Plattform für Berliner Versammlungsdaten. Ich verantworte Architektur, Delivery, Qualität und Betrieb.'
         },
         content: {
             en: demoRadarEn,
@@ -62,6 +64,7 @@ export const projectData = {
         }
     },
     framework: {
+        company: 'Wooga',
         title: {
             en: 'Quality Engineering at Scale',
             de: 'Quality Engineering in großem Maßstab'
@@ -110,7 +113,34 @@ export const projectData = {
         },
         content: { en: demoLogicEn, de: demoLogicDe }
     },
+    openshell: {
+        title: {
+            en: 'A development workspace for coding agents',
+            de: 'Eine Entwicklungsumgebung für Coding-Agenten'
+        },
+        cardEyebrow: {
+            en: 'OpenShell · Developer tooling',
+            de: 'OpenShell · Entwicklungswerkzeuge'
+        },
+        role: { en: 'Developer tooling', de: 'Entwicklungswerkzeuge' },
+        tags: [
+            { en: 'Sandboxed Coding Agents', de: 'Coding-Agenten in Sandboxes' },
+            { en: 'Architecture', de: 'Architektur' },
+            { en: 'Access Control', de: 'Zugriffskontrolle' }
+        ],
+        links: [{
+            type: 'github',
+            url: 'https://github.com/roygrssmn/openshell-dev-guide',
+            label: { en: 'Explore the guide', de: 'Zum Leitfaden' }
+        }],
+        summary: {
+            en: 'I designed and documented a local OpenShell workflow for coding agents, using one checkout per repository. I added configuration examples, startup helpers and recovery instructions, with real application keys and gateway administration kept on the host.',
+            de: 'Ich habe einen lokalen OpenShell-Workflow für Coding-Agenten mit einem Checkout pro Repository entworfen und dokumentiert. Dazu habe ich Konfigurationsbeispiele, Startskripte und Anleitungen zur Wiederherstellung erstellt. Echte Anwendungsschlüssel und die Gateway-Administration bleiben auf dem Host.'
+        },
+        content: { en: openshellEn, de: openshellDe }
+    },
     'developer-platform': {
+        company: 'JFrog',
         title: {
             en: 'QA Automation at Platform Scale',
             de: 'QA-Automatisierung im Plattform-Maßstab'
@@ -122,8 +152,8 @@ export const projectData = {
         tags: ['Test Automation', 'DevOps', 'Quality at Scale'],
         links: [],
         summary: {
-            en: 'QA technical leadership, test strategy, and automation in a developer-platform environment serving roughly 1B monthly downloads across 20 package formats.',
-            de: 'Technische QA-Führung, Teststrategie und Automatisierung in einer Developer-Plattform mit rund einer Milliarde Downloads pro Monat über 20 Paketformate.'
+            en: 'The platform served roughly one billion downloads a month across 20 package formats. I built frontend and backend test automation and trained colleagues outside QA to run the tests.',
+            de: 'Über die Plattform liefen rund eine Milliarde Downloads pro Monat für Softwarepakete in 20 Formaten. Ich automatisierte Frontend- und Backend-Tests und schulte Kolleginnen und Kollegen außerhalb der QA darin, die Tests selbst auszuführen.'
         },
         content: {
             en: jfrogEn,

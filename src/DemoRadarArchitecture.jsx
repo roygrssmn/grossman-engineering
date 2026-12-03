@@ -7,7 +7,7 @@ export default function DemoRadarArchitecture({ language }) {
             ['React / TypeScript', 'Searchable list, map, and routes']
         ],
         review: 'DemoLogic → validated suggestions and briefing drafts → staff review → approved publication',
-        boundary: 'Applied changes are audited. The backend owns writes; AI does not set final coordinates.'
+        boundary: 'Demo Radar records approved changes. Its routing pipeline calculates the final coordinates.'
     } : {
         title: 'Demo Radar: Daten- und Prüfablauf',
         steps: [
@@ -16,7 +16,7 @@ export default function DemoRadarArchitecture({ language }) {
             ['React / TypeScript', 'Durchsuchbare Liste, Karte und Routen']
         ],
         review: 'DemoLogic → validierte Vorschläge und Berichtsentwürfe → menschliche Prüfung → freigegebene Veröffentlichung',
-        boundary: 'Änderungen werden protokolliert. Das Backend schreibt Daten; KI setzt keine endgültigen Koordinaten.'
+        boundary: 'Demo Radar protokolliert freigegebene Änderungen. Die Routenverarbeitung berechnet die endgültigen Koordinaten.'
     };
 
     return (

@@ -1,0 +1,4 @@
+/archive /en/archive 302
+/archive/ /en/archive 302
+/project/:project /en/project/:project 302
+/project/:project/ /en/project/:project 302

@@ -1,47 +1,54 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { projectData } from './selected_impact/projects.js';
 import Navigation from './Navigation.jsx';
 import MainView from './MainView.jsx';
 import ArchiveView from './ArchiveView.jsx';
 import ProjectView from './ProjectView.jsx';
 import Footer from './Footer.jsx';
-import Modals from './Modals.jsx';
+import LegalView from './LegalView.jsx';
 import NotFoundView from './NotFoundView.jsx';
-import { localize } from './selected_impact/projects.js';
-
-const SITE_URL = 'https://grossman.engineering';
+import { getPageMetadata, SITE_URL } from './pageMetadata.js';
+import { readSavedLanguage, readSavedDarkMode, savePreference } from './preferences.js';
 
 function getInitialPath() {
     const path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
     if (parts[0] === 'en' || parts[0] === 'de') return path;
 
-    const preferredLanguage = localStorage.getItem('language') || 'en';
+    const preferredLanguage = readSavedLanguage();
     const localizedPath = `/${preferredLanguage}${path === '/' ? '' : path}`;
     window.history.replaceState({}, '', localizedPath);
     return localizedPath;
 }
 
 export default function App() {
-    const [isDarkMode, setIsDarkMode] = useState(() => {
-        const saved = localStorage.getItem('darkMode');
-        return saved !== null ? JSON.parse(saved) : true;
-    });
-
-    const [activeModal, setActiveModal] = useState(null); // 'impressum', 'privacy', or null
+    const [isDarkMode, setIsDarkMode] = useState(readSavedDarkMode);
 
     const [currentPath, setCurrentPath] = useState(getInitialPath);
+    const focusNextPageRef = useRef(false);
+
+    useEffect(() => {
+        if (!focusNextPageRef.current) return;
+        focusNextPageRef.current = false;
+        document.querySelector('#main-content h1')?.focus({ preventScroll: true });
+    }, [currentPath]);
 
     const [language, setLanguage] = useState(() => {
         const parts = currentPath.split('/').filter(Boolean);
         if (parts[0] === 'en' || parts[0] === 'de') {
             return parts[0];
         }
-        return localStorage.getItem('language') || 'en';
+        return readSavedLanguage();
     });
 
     useEffect(() => {
         const onLocationChange = () => {
+            focusNextPageRef.current = false;
+            // History may restore a scrolled position. Do not retain a heading
+            // focus from a view that React reuses for the destination page.
+            if (document.activeElement?.matches('#main-content h1')) {
+                document.activeElement.blur();
+            }
             const path = window.location.pathname;
             setCurrentPath(path);
             const parts = path.split('/').filter(Boolean);
@@ -59,11 +66,11 @@ export default function App() {
         } else {
             document.documentElement.classList.remove('dark');
         }
-        localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
+        savePreference('darkMode', String(isDarkMode));
     }, [isDarkMode]);
 
     useEffect(() => {
-        localStorage.setItem('language', language);
+        savePreference('language', language);
         document.documentElement.lang = language;
     }, [language]);
 
@@ -76,33 +83,9 @@ export default function App() {
 
     // SEO: Dynamic Title, Meta Description & Canonical URL
     useEffect(() => {
-        let title = 'Roy Grossman | Engineering & Quality Leader · Applied AI';
-        let desc = 'Engineering and quality leader with 15+ years across software delivery, automation, and people leadership, now applying production discipline to AI.';
-        let ogType = 'website';
-        
-        if (language === 'de') {
-            title = 'Roy Grossman | Engineering & Quality Leader · Angewandte KI';
-            desc = 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Automatisierung und Personalführung – heute mit Fokus auf angewandter KI.';
-        }
+        const metadata = getPageMetadata(routePath, language);
+        const { title, description: desc, type: ogType, isNotFound } = metadata;
 
-        if (routePath === '/archive') {
-            title = language === 'en'
-                ? 'Impact Archive | Roy Grossman'
-                : 'Projektarchiv | Roy Grossman';
-            desc = language === 'en'
-                ? 'Earlier engineering leadership work and technical experiments by Roy Grossman.'
-                : 'Frühere Engineering-Führungsarbeit und technische Experimente von Roy Grossman.';
-        } else if (routePath.startsWith('/project/')) {
-            const key = routePath.replace('/project/', '');
-            if (projectData[key]) {
-                title = `${localize(projectData[key].title, language)} | Roy Grossman`;
-                desc = localize(projectData[key].summary, language);
-                ogType = 'article';
-            }
-        } else if (routePath !== '/') {
-            title = 'Page Not Found | Roy Grossman';
-        }
-        
         document.title = title;
         
         // Helper to safely update or create meta tags
@@ -116,19 +99,20 @@ export default function App() {
             tag.setAttribute('content', content);
         };
         
+        setMetaTag('name', 'robots', isNotFound ? 'noindex, follow' : 'index, follow');
         setMetaTag('name', 'title', title);
         setMetaTag('name', 'description', desc);
         setMetaTag('property', 'og:title', title);
         setMetaTag('property', 'og:description', desc);
         setMetaTag('property', 'og:type', ogType);
-        setMetaTag('property', 'og:url', `${SITE_URL}${currentPath}`);
-        setMetaTag('property', 'og:image', `${SITE_URL}/og-image.png`);
+        setMetaTag('property', 'og:url', metadata.canonical);
+        setMetaTag('property', 'og:image', `${SITE_URL}/og-image-v2.png`);
 
         setMetaTag('name', 'twitter:card', 'summary_large_image');
-        setMetaTag('name', 'twitter:url', `${SITE_URL}${currentPath}`);
+        setMetaTag('name', 'twitter:url', metadata.canonical);
         setMetaTag('name', 'twitter:title', title);
         setMetaTag('name', 'twitter:description', desc);
-        setMetaTag('name', 'twitter:image', `${SITE_URL}/og-image.png`);
+        setMetaTag('name', 'twitter:image', `${SITE_URL}/og-image-v2.png`);
 
         let canonicalLink = document.querySelector("link[rel='canonical']");
         if (!canonicalLink) {
@@ -136,22 +120,17 @@ export default function App() {
             canonicalLink.setAttribute("rel", "canonical");
             document.head.appendChild(canonicalLink);
         }
-        canonicalLink.setAttribute("href", `${SITE_URL}${currentPath}`);
+        canonicalLink.setAttribute("href", metadata.canonical);
 
-        // Add alternate language tags for SEO
-        const addAlternateLink = (lang, path) => {
-            let link = document.querySelector(`link[hreflang="${lang}"]`);
-            if (!link) {
-                link = document.createElement("link");
-                link.setAttribute("rel", "alternate");
-                link.setAttribute("hreflang", lang);
-                document.head.appendChild(link);
-            }
-            link.setAttribute("href", `${SITE_URL}${path}`);
-        };
-        addAlternateLink('en', `/en${routePath === '/' ? '' : routePath}`);
-        addAlternateLink('de', `/de${routePath === '/' ? '' : routePath}`);
-        addAlternateLink('x-default', `/en${routePath === '/' ? '' : routePath}`);
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+        for (const alternate of metadata.alternates) {
+            const link = document.createElement('link');
+            link.rel = 'alternate';
+            link.hreflang = alternate.language;
+            link.href = alternate.href;
+            document.head.appendChild(link);
+        }
+        if (isNotFound) canonicalLink.remove();
 
     }, [currentPath, language, routePath]);
 
@@ -174,8 +153,14 @@ export default function App() {
     };
     
     const navigate = (path, e) => {
-        if (e) e.preventDefault();
+        if (e) {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+        }
         const newPath = `/${language}${path === '/' ? '' : path}`;
+        // Only opening a different page moves focus. Language and history
+        // changes preserve their own focus and scroll behavior.
+        focusNextPageRef.current = path !== routePath;
         window.history.pushState({}, '', newPath);
         setCurrentPath(newPath);
         window.scrollTo(0, 0);
@@ -190,9 +175,11 @@ export default function App() {
         view = 'main';
     } else if (routePath === '/archive') {
         view = 'archive';
+    } else if (routePath === '/impressum' || routePath === '/privacy') {
+        view = 'legal';
     } else if (routePath.startsWith('/project/')) {
         const key = routePath.replace('/project/', '');
-        if (projectData[key]) {
+        if (Object.hasOwn(projectData, key)) {
             activeProject = projectData[key];
             view = 'project';
         } else {
@@ -204,6 +191,9 @@ export default function App() {
 
     return (
         <div className="font-sans antialiased min-h-screen flex flex-col bg-[#fcfbf9] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-50 selection:bg-stone-300 selection:text-black dark:selection:bg-stone-700 dark:selection:text-white transition-colors duration-300">
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-zinc-900 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600 dark:focus:bg-zinc-900 dark:focus:text-zinc-50 dark:focus:outline-blue-400">
+                {language === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}
+            </a>
             <Navigation 
                 view={view} 
                 navigate={navigate} 
@@ -219,11 +209,11 @@ export default function App() {
             
             {view === 'project' && activeProject && <ProjectView activeProject={activeProject} navigate={navigate} language={language} />}
             
+            {view === 'legal' && <LegalView page={routePath.slice(1)} language={language} navigate={navigate} />}
+
             {view === '404' && <NotFoundView navigate={navigate} language={language} />}
             
-            <Footer currentYear={currentYear} setActiveModal={setActiveModal} language={language} navigate={navigate} />
-            
-            <Modals activeModal={activeModal} setActiveModal={setActiveModal} language={language} />
+            <Footer currentYear={currentYear} language={language} navigate={navigate} />
         </div>
     );
 }
