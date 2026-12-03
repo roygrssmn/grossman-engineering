@@ -16,7 +16,7 @@ Im ursprünglichen **Finalvergleich mit 121 Veranstaltungsgruppen** lag der F1-W
 
 Nach weiterer Entwicklung der Bewertungsrichtlinie erreichte Qwen in einer separaten **Prüfung mit 34 neuen Fällen 87,0 % Präzision und 73,4 % Recall**, Gemini **87,5 % Präzision und 76,6 % Recall**. Beide erreichten 97,1 % Abdeckung, verfehlten aber das Recall-Ziel. Es handelt sich um getrennte Studien, keine durchgehende Verbesserungskurve. Die Referenzen stammen von einer Person und erforderten teilweise Interpretation oder zusätzlichen Kontext.
 
-Ich entschied mich für Vorschläge mit verpflichtender menschlicher Freigabe und setzte Qwen über Hetzner ein. Gemini bleibt für die hier beschriebene produktive Konfiguration ein Forschungsvergleich. Die [Evaluationsberichte](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) erläutern Ergebnisse und Grenzen.
+In der dokumentierten Bereitstellung lieferte Qwen über Hetzner Vorschläge; Gemini war im Produktivbetrieb deaktiviert. Die menschliche Freigabe blieb erhalten. Die [Evaluationsberichte](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) erläutern Ergebnisse und Grenzen.
 
 ## Produktivität und Qualität messen
 
@@ -38,7 +38,8 @@ Der Durchlauf demonstriert Softwareverhalten. Zur Reproduktion der Forschungswer
 
 > ### Projektkontext
 >
-> * **Hintergrund:** Eigenständiges Projekt, entstanden aus meinem KI-Engineering-Capstone an der neue fische × SPICED Academy (Abschluss im Oktober 2026)
+> * **Servicestatus:** Privater KI-Service für den Prüfworkflow der Mitarbeitenden in Demo Radar
+> * **Hintergrund:** Eigenständiges Projekt, entstanden während meiner KI-Engineering-Weiterbildung an der neue fische × SPICED Academy
 > * **Umsetzung:** Privater KI-Service in Demo Radar; menschliche Freigabe bleibt erhalten
 > * **Code und Evaluation:** [Öffentliches Repository und Berichte](https://github.com/demo-radar/demo-radar-logic)
 > * **Verwandte Arbeit:** [Demo Radar: Produkt, Architektur und Betrieb](/de/project/demo-radar)

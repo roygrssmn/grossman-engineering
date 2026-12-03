@@ -41,8 +41,6 @@ I built staff authentication with Argon2id password hashing, mandatory TOTP MFA,
 
 DemoLogic retains request identities, saved answers, and recovery state across restarts. Demo Radar can retrieve a known result without another model call. An uncertain outcome pauses work for investigation rather than triggering a blind resend. The product backend owns permissions and publication; the AI service owns inference and draft preparation.
 
-I also implemented read-only MCP tools with named-token authentication, per-agent rate limits, and access logging. The public remote endpoint is disabled behind a release gate; the implementation supports private/local use. Monitoring configuration, backup/restore procedures, and rollback documentation form part of the operational work.
-
 > ### Status
 >
 > * **Live:** [demo-radar.com](https://demo-radar.com)

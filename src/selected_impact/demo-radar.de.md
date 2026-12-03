@@ -41,8 +41,6 @@ Ich habe Staff-Authentifizierung mit Argon2id-Passwort-Hashing, verpflichtender 
 
 DemoLogic erhält Anfragekennungen, gespeicherte Antworten und den Wiederherstellungszustand über Neustarts hinweg. Demo Radar kann ein bekanntes Ergebnis ohne erneuten Modellaufruf abrufen. Bei unklarem Ausgang pausiert die Verarbeitung zur Prüfung, statt die Anfrage blind zu wiederholen. Das Produkt-Backend verantwortet Berechtigungen und Veröffentlichung; der KI-Service übernimmt Inferenz und Entwurfserstellung.
 
-Außerdem habe ich nur lesende MCP-Tools mit benannten Authentifizierungs-Tokens, Limits pro Agent und Zugriffsprotokollierung implementiert. Der öffentliche Remote-Endpunkt ist durch eine Release-Freigabe gesperrt; die Implementierung unterstützt private und lokale Nutzung. Monitoring-Konfiguration, Backup-/Restore-Verfahren und Rollback-Dokumentation gehören ebenfalls zur Betriebsarbeit.
-
 > ### Status
 >
 > * **Live:** [demo-radar.com](https://demo-radar.com)

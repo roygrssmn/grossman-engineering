@@ -16,7 +16,7 @@ On the original **121-group final comparison**, F1 was **33.7% for regex, 39.7% 
 
 After further rubric development, a separate **34-case fresh check** gave Qwen **87.0% precision and 73.4% recall**, and Gemini **87.5% precision and 76.6% recall**. Both reached 97.1% coverage, but neither met the recall target. These are separate studies, not one improvement curve. References came from one reviewer and sometimes required interpretation or extra context.
 
-The decision was to retain staff approval and deploy Qwen on Hetzner for suggestions. Gemini remains a research comparison for the deployed configuration described here. The [evaluation reports](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) explain the results and their limits.
+In the documented deployment, Qwen on Hetzner supplied suggestions and Gemini was disabled in production. Staff approval was retained. The [evaluation reports](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) explain the results and their limits.
 
 ## Measuring productivity as well as quality
 
@@ -38,7 +38,8 @@ The walkthrough demonstrates software behaviour. Reproducing the research scores
 
 > ### Project context
 >
-> * **Context:** Independent project, initially developed as my AI Engineering capstone at neue fische × SPICED Academy, completed October 2026
+> * **Service status:** Private AI service supporting Demo Radar’s staff-review workflow
+> * **Context:** Independent project developed during my AI Engineering course at neue fische × SPICED Academy
 > * **Delivery:** Private AI service integrated with Demo Radar; staff approval retained
 > * **Code and evaluation:** [Public repository and reports](https://github.com/demo-radar/demo-radar-logic)
 > * **Related work:** [Demo Radar: product, architecture, and operations](/en/project/demo-radar)

@@ -5,7 +5,7 @@ export default function HeroSection({ language, navigate }) {
         introduction: 'Engineering and quality leader with 15+ years of experience growing teams and improving software delivery. Today I also build and operate AI-enabled products. Through Demo Radar and DemoLogic, I connect model evaluation, software architecture, and production delivery—with the same attention to evidence, ownership, and failure handling that shapes my leadership work.',
         work: 'View selected work',
         contact: 'Get in touch',
-        focus: 'AI Engineering capstone completed in October 2026. Now studying Machine Learning Engineering at neue fische × SPICED Academy while continuing to develop Demo Radar and DemoLogic.',
+        focus: 'Continuing the AI Engineering course at neue fische × SPICED Academy, with expected completion in February 2027, while developing Demo Radar and DemoLogic.',
         proofHeading: 'Experience across previous roles',
         proofContext: 'Company scale provides context; the case studies explain my contribution.',
         proof: [
@@ -20,7 +20,7 @@ export default function HeroSection({ language, navigate }) {
         introduction: 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung im Teamaufbau und in der Softwareentwicklung. Heute entwickle und betreibe ich auch Produkte mit KI-Funktionen. Mit Demo Radar und DemoLogic verbinde ich Modellevaluation, Softwarearchitektur und Produktivbetrieb – mit demselben Blick auf belastbare Ergebnisse, klare Verantwortung und den Umgang mit Fehlern wie in meiner Führungsarbeit.',
         work: 'Ausgewählte Projekte',
         contact: 'Kontakt aufnehmen',
-        focus: 'KI-Engineering-Capstone im Oktober 2026 abgeschlossen. Jetzt Weiterbildung in Machine Learning Engineering an der neue fische × SPICED Academy und Weiterentwicklung von Demo Radar und DemoLogic.',
+        focus: 'Weiterbildung in KI-Engineering an der neue fische × SPICED Academy mit geplantem Abschluss im Februar 2027 und Weiterentwicklung von Demo Radar und DemoLogic.',
         proofHeading: 'Erfahrung aus früheren Rollen',
         proofContext: 'Die Unternehmensgröße dient als Kontext; die Fallstudien erläutern meinen Beitrag.',
         proof: [
