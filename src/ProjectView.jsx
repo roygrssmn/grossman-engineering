@@ -10,7 +10,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
     const readTime = estimateReadingTime(content);
 
     return (
-        <main className="flex-grow flex-col pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
+        <main id="main-content" tabIndex={-1} className="flex-grow flex-col pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
             <a href={`/${language}`} onClick={(e) => navigate('/', e)} className="mb-12 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors flex items-center gap-2 group w-fit">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-1 transition-transform"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
                 {language === 'en' ? 'Back to overview' : 'Zurück zur Übersicht'}
@@ -23,7 +23,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
                 </span>
             </div>
             
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50">{title}</h1>
+            <h1 tabIndex={-1} className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50">{title}</h1>
             
             <div className="flex flex-wrap gap-2 mb-12 border-b border-stone-200 dark:border-zinc-800 pb-12">
                 {activeProject.tags.map(tag => (

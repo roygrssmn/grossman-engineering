@@ -36,7 +36,7 @@ export default function HeroSection({ language, navigate }) {
             <p className="text-sm font-medium tracking-wide text-zinc-600 dark:text-zinc-300 uppercase mb-4">
                 {copy.eyebrow}
             </p>
-            <h1 className={`font-serif text-4xl sm:text-5xl ${language === 'de' ? 'md:text-[clamp(2.5rem,5vw,4.25rem)]' : 'md:text-6xl lg:text-7xl'} leading-[1.08] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words ${language === 'de' ? 'hyphens-auto' : 'hyphens-none'}`}>
+            <h1 tabIndex={-1} className={`font-serif text-4xl sm:text-5xl ${language === 'de' ? 'md:text-[clamp(2.5rem,5vw,4.25rem)]' : 'md:text-6xl lg:text-7xl'} leading-[1.08] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words ${language === 'de' ? 'hyphens-auto' : 'hyphens-none'}`}>
                 {copy.headline}
             </h1>
             <p className="text-xl text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-3xl">

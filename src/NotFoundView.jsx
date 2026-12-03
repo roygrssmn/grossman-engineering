@@ -1,7 +1,7 @@
 export default function NotFoundView({ navigate, language }) {
     return (
-        <main className="flex-grow flex flex-col items-center justify-center pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full text-center">
-            <h1 className="font-serif text-8xl md:text-9xl font-bold tracking-tight mb-6 text-zinc-900 dark:text-zinc-50">404</h1>
+        <main id="main-content" tabIndex={-1} className="flex-grow flex flex-col items-center justify-center pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full text-center">
+            <h1 tabIndex={-1} className="font-serif text-8xl md:text-9xl font-bold tracking-tight mb-6 text-zinc-900 dark:text-zinc-50">404</h1>
             <h2 className="text-2xl md:text-3xl font-medium mb-6 text-zinc-800 dark:text-zinc-100">
                 {language === 'de' ? 'Diese Seite ist nicht verfügbar.' : 'This page is not available.'}
             </h2>

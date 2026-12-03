@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { projectData } from './selected_impact/projects.js';
 import Navigation from './Navigation.jsx';
 import MainView from './MainView.jsx';
@@ -25,6 +25,13 @@ export default function App() {
     const [isDarkMode, setIsDarkMode] = useState(readSavedDarkMode);
 
     const [currentPath, setCurrentPath] = useState(getInitialPath);
+    const focusNextPageRef = useRef(false);
+
+    useEffect(() => {
+        if (!focusNextPageRef.current) return;
+        focusNextPageRef.current = false;
+        document.querySelector('#main-content h1')?.focus({ preventScroll: true });
+    }, [currentPath]);
 
     const [language, setLanguage] = useState(() => {
         const parts = currentPath.split('/').filter(Boolean);
@@ -36,6 +43,12 @@ export default function App() {
 
     useEffect(() => {
         const onLocationChange = () => {
+            focusNextPageRef.current = false;
+            // History may restore a scrolled position. Do not retain a heading
+            // focus from a view that React reuses for the destination page.
+            if (document.activeElement?.matches('#main-content h1')) {
+                document.activeElement.blur();
+            }
             const path = window.location.pathname;
             setCurrentPath(path);
             const parts = path.split('/').filter(Boolean);
@@ -145,6 +158,9 @@ export default function App() {
             e.preventDefault();
         }
         const newPath = `/${language}${path === '/' ? '' : path}`;
+        // Only opening a different page moves focus. Language and history
+        // changes preserve their own focus and scroll behavior.
+        focusNextPageRef.current = path !== routePath;
         window.history.pushState({}, '', newPath);
         setCurrentPath(newPath);
         window.scrollTo(0, 0);
@@ -175,6 +191,9 @@ export default function App() {
 
     return (
         <div className="font-sans antialiased min-h-screen flex flex-col bg-[#fcfbf9] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-50 selection:bg-stone-300 selection:text-black dark:selection:bg-stone-700 dark:selection:text-white transition-colors duration-300">
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-zinc-900 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600 dark:focus:bg-zinc-900 dark:focus:text-zinc-50 dark:focus:outline-blue-400">
+                {language === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}
+            </a>
             <Navigation 
                 view={view} 
                 navigate={navigate} 

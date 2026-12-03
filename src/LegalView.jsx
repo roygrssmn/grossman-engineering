@@ -1,18 +1,12 @@
-import { useEffect, useRef } from 'react';
 import { contactInfo } from './contactInfo.js';
 
 export default function LegalView({ page, language, navigate }) {
-    const headingRef = useRef(null);
-    useEffect(() => {
-        headingRef.current.focus({ preventScroll: true });
-    }, [page]);
-
     return (
-        <main className="flex-grow pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
+        <main id="main-content" tabIndex={-1} className="flex-grow pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-4xl mx-auto w-full">
             <a href={`/${language}`} onClick={event => navigate('/', event)} className="inline-block mb-12 text-sm underline underline-offset-4">
                 {language === 'en' ? 'Back to overview' : 'Zurück zur Übersicht'}
             </a>
-            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-4xl md:text-5xl mb-8 text-zinc-900 dark:text-zinc-50">
+            <h1 tabIndex={-1} className="font-serif text-4xl md:text-5xl mb-8 text-zinc-900 dark:text-zinc-50">
                 {page === 'impressum' ? 'Impressum' : (language === 'en' ? 'Privacy Policy' : 'Datenschutzerklärung')}
             </h1>
             <div className="space-y-4 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
