@@ -1,4 +1,4 @@
-## Die Vorgeschichte
+## Der Kontext
 
 Bei Architrave leitete ich zwei multidisziplinäre Produktteams mit insgesamt zehn Mitarbeitenden aus Backend, Frontend, DevOps und QA.
 
@@ -10,7 +10,7 @@ Ich wollte Reibung reduzieren, statt jede Entscheidung zu zentralisieren. Dazu g
 
 **Engineering Leadership bedeutet für mich weniger, Technologie vorzugeben, als die Bedingungen zu schaffen, unter denen fähige Menschen ihre beste Arbeit leisten können.**
 
-## Die unbequemen Erkenntnisse
+## Was ich gelernt habe
 
 Organisatorische Veränderung braucht länger als technische Veränderung. Anfangs unterschätzte ich, wie viel Wiederholung und informelle Kommunikation eine neue Arbeitsweise benötigt.
 
