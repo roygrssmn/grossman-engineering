@@ -1,84 +1,69 @@
 # Grossman Engineering
 
-Personal portfolio website for Roy Grossman at [grossman.engineering](https://grossman.engineering). Built with React 19, Vite, and Tailwind CSS v4. The site features a clean, responsive design, dark mode, English/German bilingual support, and a custom lightweight single-page routing system optimized for Cloudflare Workers.
+My portfolio at [grossman.engineering](https://grossman.engineering). React, Vite and Tailwind CSS, hosted on Cloudflare Workers. English and German, with light and dark modes.
 
-## 🚀 How to Run
+## Run locally
 
-Ensure you have [Node.js](https://nodejs.org/) installed.
+Use Node.js 24.
 
-1. Clone the repository and navigate to the project directory.
-2. Install the dependencies:
-   ```bash
-   npm ci
-   ```
-3. Start the local development server:
-   ```bash
-   npm run dev
-   ```
-4. Open `http://localhost:5173` in your browser.
-
-## 🛠 Useful Commands
-
-- `npm run dev` - Starts the Vite development server with Hot-Module-Replacement (HMR).
-- `npm run build` - Compiles and bundles the application for production into the `dist/` folder.
-- `npm run preview` - Boots up a local static web server to serve the `dist/` folder (useful for testing the production build before deployment).
-- `npm run lint` - Runs ESLint to check for code quality and formatting errors.
-
-## 📁 Project Structure
-
-```text
-grossman-engineering/
-├── public/                     # Static assets (favicon, robots.txt, sitemap.xml, _redirects)
-├── src/
-│   ├── selected_impact/           # Case study data and content
-│   │   ├── projects.js        # Index file exporting all case studies
-│   │   ├── demo-radar.md             # Individual case study content
-│   │   └── ...
-│   ├── areas_of_expertise/     # Core competencies data
-│   │   └── competencies.js    # Translations and content for the Expertise section
-│   ├── App.jsx                 # Main application orchestrator & router
-│   ├── MainView.jsx            # Homepage view component
-│   ├── ProjectView.jsx         # Case study detail view component
-│   ├── contactInfo.js         # Global configuration for personal info & links
-│   └── ...                     # Other React components (Footer, Modals, Navigation)
-├── index.html                  # HTML entry point with SEO meta tags
-├── package.json                # Project scripts and dependencies
-└── src/index.css               # Tailwind CSS entry point and custom styles
+```bash
+npm ci
+npm run dev
 ```
 
-## 📝 Where to Edit
+Open the URL Vite prints, usually `http://localhost:5173`.
 
-To quickly update the content of your site without digging through complex UI code, modify these central files:
+## Commands
 
-* **Personal Info & Social Links:** Edit `src/contactInfo.js`. This will automatically update your email, address, GitHub, and LinkedIn links everywhere across the site (including the Impressum and Privacy Policy).
-* **Core Competencies:** Edit `src/areas_of_expertise/competencies.js` to update the titles and descriptions (both EN and DE) of your main skills.
-* **Engineering Projects:** Edit `src/EngineeringProjectsSection.jsx` for the English/German course-project summaries, technology tags and repository links. King County and the NYC taxi pipeline share the same card layout after Selected Impact, without changing its project carousel.
-* **Translations:** Most static text translations (like headings and buttons) are handled inline using ternary operators (e.g., `language === 'en' ? 'English' : 'German'`) inside components like `MainView.jsx`, `Footer.jsx`, and `Modals.jsx`.
+| Command | What it does |
+| --- | --- |
+| `npm run lint` | Check the code with ESLint |
+| `npm test` | Build, then test page metadata, 404 pages and saved preferences |
+| `npm run build` | Create the site in `dist/`, including metadata for each language and route |
+| `npm run preview` | Build and serve through local Wrangler, usually on port 8787 |
+| `npm run deploy` | Build and publish to Cloudflare Workers |
+
+To also test HTTP routing and headers, leave dev and preview running in separate terminals:
+
+```bash
+DEV_URL=http://localhost:5173 PREVIEW_URL=http://localhost:8787 npm test
+```
+
+Adjust the URLs if either server uses a different port.
+
+## Editing content
+
+Update both languages when changing copy.
+
+| Content | File |
+| --- | --- |
+| Introduction, current focus and experience figures | `src/HeroSection.jsx` |
+| Case-study titles, summaries, roles, tags and links | `src/selected_impact/projects.js` |
+| Case-study text | Paired `.md` and `.de.md` files in `src/selected_impact/` or `src/archived_impact/` |
+| Course projects and repository links | `src/EngineeringProjectsSection.jsx` |
+| Expertise | `src/areas_of_expertise/competencies.js` |
+| Contact details and social links | `src/contactInfo.js` |
+| Impressum and Privacy Policy | `src/LegalView.jsx` |
+| Homepage section order | `src/MainView.jsx` |
+| Page titles, descriptions and language URLs | `src/pageMetadata.js` |
+
+Contact fields are shared, but display names and the profile links in `index.html` are separate. Keep its fallback metadata and JSON-LD consistent too.
+
+On mobile, Selected Impact and Engineering Projects stack, and Expertise uses a manual carousel. Shared case-study cards are in `src/ProjectCard.jsx`; detail pages are in `src/ProjectView.jsx`.
 
 ## Adding a case study
 
-1. Add English and German Markdown files under `src/selected_impact/`, for example `my-project.md` and `my-project.de.md`.
-2. Import both with Vite's `?raw` suffix in `src/selected_impact/projects.js`.
-3. Add a keyed entry to `projectData`, following an existing bilingual entry. Supply `title`, `role`, `summary`, `tags`, `links`, and `content: { en: englishMarkdown, de: germanMarkdown }`.
-4. Check `/en/project/my-project` and `/de/project/my-project`. Set `archived: true` for archive-only work, or `detailOnly: true` to omit a detail page from the selected-work cards.
-5. Update `public/sitemap.xml` with both language URLs. Run `npm run lint` and `npm run build`.
+1. Add English and German Markdown files and import them with `?raw` in `src/selected_impact/projects.js`.
+2. Add an entry to `projectData`, following an existing example. Its key becomes the URL: `/en/project/my-project` and `/de/project/my-project`.
+3. Add both URLs to `public/sitemap.xml` and update the expected page count in `scripts/pages.test.mjs`.
+4. Run lint and tests. Check both languages in dev and preview, including a direct visit and refresh.
 
-## Deployment and security
+Use `archived: true` for an archive card, or `detailOnly: true` to leave a project out of Selected Impact. Both keep the detail page.
 
-`npm run preview` builds the site and starts local Wrangler. `npm run deploy` builds and deploys to Cloudflare Workers; deployment is a separate publishing action.
+## Deployment notes
 
-The Vite plugin generates `dist/wrangler.json` and changes the asset directory to the built output. Deploy through the package script rather than serving the source `public/` directory directly.
+Deploy with `npm run deploy`. The build generates `dist/wrangler.json` for the built assets. Page metadata is generated during the build; React renders the content.
 
-`public/_headers` defines the static asset security policy, including a CSP that permits Cloudflare Web Analytics. Verify the policy through local Wrangler before deploying, particularly after adding external assets or scripts.
+Security headers live in `public/_headers`. Check them in local preview after adding external scripts or assets. Wrangler's development HTTP/HTTPS settings do not enforce production HTTPS. That needs a separate check; HSTS is deferred until then.
 
-Wrangler's generated `dev.local_protocol` and `dev.upstream_protocol` affect development only. These repositories do not declare zone-level HTTPS redirects or TLS policy. Production HTTPS enforcement must be verified separately; do not change development protocols to address it. HSTS is intentionally deferred until the production HTTPS policy is verified.
-
-### Temporary dependency override
-
-`package.json` overrides transitive `ws` versions to `^8.23.1` to address
-[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
-The current Cloudflare Vite plugin and Miniflare pin older versions of the same
-major release. Remove this override once their dependency declarations resolve
-to patched versions without it, then repeat a clean install, audit, lint, build,
-and local Wrangler preview check. Do not use `npm audit fix --force` to downgrade
-the Cloudflare tools.
+The `ws` override in `package.json` fixes [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr). To check whether it is still needed, remove it in a working branch and update the lockfile. Verify that the resolved `ws` versions are patched, then run a clean install, audit, lint, tests and preview check. Keep the override if the dependencies still need it. Avoid `npm audit fix --force`, which can downgrade the Cloudflare tools.
