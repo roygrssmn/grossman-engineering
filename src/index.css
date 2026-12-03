@@ -2,6 +2,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Keep the small visual indicator inside a usable pointer target. */
+.carousel-dot {
+    width: 2rem;
+    height: 2rem;
+    border: 0.75rem solid transparent;
+    background-clip: padding-box;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         scroll-behavior: auto !important;
