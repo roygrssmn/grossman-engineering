@@ -8,9 +8,9 @@ export default function MainView({ language, projectData, navigate }) {
     return (
         <main className="flex-grow flex flex-col pt-32 px-6 md:px-12 lg:px-24 pb-16 md:pb-32 max-w-7xl mx-auto w-full">
             <HeroSection language={language} />
-            <ExpertiseSection language={language} />
             <ProjectSection language={language} projectData={projectData} navigate={navigate} />
             <EngineeringProjectsSection language={language} />
+            <ExpertiseSection language={language} />
             <ContactSection language={language} />
         </main>
     );
