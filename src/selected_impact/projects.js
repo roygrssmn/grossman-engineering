@@ -2,6 +2,8 @@ import demoRadarEn from './demo-radar.md?raw';
 import demoRadarDe from './demo-radar.de.md?raw';
 import demoLogicEn from './demo-logic.md?raw';
 import demoLogicDe from './demo-logic.de.md?raw';
+import openshellEn from './openshell.md?raw';
+import openshellDe from './openshell.de.md?raw';
 import frameworkEn from './framework.md?raw';
 import frameworkDe from './framework.de.md?raw';
 import jfrogEn from './jfrog.md?raw';
@@ -110,6 +112,32 @@ export const projectData = {
             de: 'Modelle und Anbieter vergleichen, Qualität und Prüfaufwand messen und den gewählten Ansatz in die Arbeitsabläufe der Mitarbeitenden integrieren.'
         },
         content: { en: demoLogicEn, de: demoLogicDe }
+    },
+    openshell: {
+        title: {
+            en: 'A development workspace for coding agents',
+            de: 'Eine Entwicklungsumgebung für Coding-Agenten'
+        },
+        cardEyebrow: {
+            en: 'OpenShell · Developer tooling',
+            de: 'OpenShell · Entwicklungswerkzeuge'
+        },
+        role: { en: 'Developer tooling', de: 'Entwicklungswerkzeuge' },
+        tags: [
+            { en: 'Sandboxed Coding Agents', de: 'Coding-Agenten in Sandboxes' },
+            { en: 'Architecture', de: 'Architektur' },
+            { en: 'Access Control', de: 'Zugriffskontrolle' }
+        ],
+        links: [{
+            type: 'github',
+            url: 'https://github.com/roygrssmn/openshell-dev-guide',
+            label: { en: 'Explore the guide', de: 'Zum Leitfaden' }
+        }],
+        summary: {
+            en: 'I designed and documented a local OpenShell workflow for coding agents, using one checkout per repository. I added configuration examples, startup helpers and recovery instructions, with real application keys and gateway administration kept on the host.',
+            de: 'Ich habe einen lokalen OpenShell-Workflow für Coding-Agenten mit einem Checkout pro Repository entworfen und dokumentiert. Dazu habe ich Konfigurationsbeispiele, Startskripte und Anleitungen zur Wiederherstellung erstellt. Echte Anwendungsschlüssel und die Gateway-Administration bleiben auf dem Host.'
+        },
+        content: { en: openshellEn, de: openshellDe }
     },
     'developer-platform': {
         company: 'JFrog',

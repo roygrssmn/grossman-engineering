@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Native OpenShell-Entwicklungsarchitektur</title>
+  <desc id="desc">Lokales Architekturkonzept auf einem Mac-Host. Codex Desktop läuft optional in einer Tart-macOS-VM und bearbeitet über SSH einen Checkout pro Repository in OpenShell. Die Apps und optional Codex CLI laufen in der OpenShell-VM. Ein vertrauenswürdiger Host-Dienst prüft Anfragen und setzt echte Zugangsdaten für erlaubte Anfragen ein. Gateway und Schlüssel werden auf dem Host verwaltet. Mac-Ordner und der Host-Docker-Socket werden nicht freigegeben.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526276" />
+    </marker>
+  </defs>
+  <rect width="1600" height="1280" fill="white" />
+  <text x="55" y="66" fill="#142235" font-family="Arial,sans-serif" font-size="42" font-weight="700">Native OpenShell-Entwicklung auf einem Mac</text>
+  <text x="55" y="110" fill="#526276" font-family="Arial,sans-serif" font-size="25" font-weight="400">Codex Desktop läuft in Tart · beide Apps laufen in der OpenShell-VM</text>
+  <rect x="55" y="140" width="22" height="18" rx="8" fill="#FCE8EA" stroke="#B62840" stroke-width="2" />
+  <text x="91" y="157" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="400">Zugriff für Codex</text>
+  <rect x="330" y="140" width="22" height="18" rx="8" fill="#E5F2EA" stroke="#26714B" stroke-width="2" />
+  <text x="365" y="157" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="400">Auf dem Mac-Host</text>
+  <rect x="795" y="140" width="22" height="18" rx="8" fill="#F1F3F6" stroke="#C9D1DC" stroke-width="2" />
+  <text x="830" y="157" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="400">Geräte- oder VM-Grenze</text>
+  <rect x="40" y="195" width="1520" height="810" rx="8" fill="#F1F3F6" stroke="#C9D1DC" stroke-width="2" />
+  <text x="66" y="235" fill="#526276" font-family="Arial,sans-serif" font-size="23" font-weight="700">MAC-HOST</text>
+  <rect x="75" y="337" width="320" height="173" rx="9" fill="white" stroke="#C9D1DC" stroke-width="2" />
+  <text x="235" y="372" fill="#526276" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle">TART-MACOS-VM</text>
+  <rect x="98" y="396" width="274" height="60" rx="7" fill="#FCE8EA" stroke="#B62840" stroke-width="2" />
+  <text x="235" y="434" fill="#142235" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Codex Desktop (optional)</text>
+  <text x="235" y="487" fill="#526276" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">Codex CLI läuft in OpenShell.</text>
+  <rect x="425" y="278" width="680" height="340" rx="8" fill="white" stroke="#C9D1DC" stroke-width="2" />
+  <text x="447" y="318" fill="#526276" font-family="Arial,sans-serif" font-size="22" font-weight="700">OPENSHELL-VM</text>
+  <rect x="450" y="355" width="260" height="154" rx="8" fill="#E5EEFC" stroke="#B62840" stroke-width="2" />
+  <text x="470" y="393" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">Ein Git-Checkout</text>
+  <text x="470" y="427" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">pro Repository</text>
+  <text x="470" y="461" fill="#142235" font-family="Arial,sans-serif" font-size="18" font-weight="700">Code · Tests · Commits</text>
+  <rect x="785" y="355" width="295" height="154" rx="8" fill="#FCE8EA" stroke="#B62840" stroke-width="2" />
+  <text x="805" y="393" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="700">Apps laufen direkt</text>
+  <text x="805" y="425" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="700">Demo Radar</text>
+  <text x="805" y="457" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="700">DemoLogic</text>
+  <text x="805" y="489" fill="#142235" font-family="Arial,sans-serif" font-size="22" font-weight="700">Testdatenbanken</text>
+  <text x="450" y="553" fill="#526276" font-family="Arial,sans-serif" font-size="23" font-weight="400">Nur VM-Speicher · keine Mac-Ordner eingebunden</text>
+  <text x="450" y="589" fill="#526276" font-family="Arial,sans-serif" font-size="23" font-weight="400">Kein Host-Docker-Socket · kein direktes Netzwerk</text>
+  <text x="1175" y="317" fill="#526276" font-family="Arial,sans-serif" font-size="22" font-weight="700">VERTRAUTER HOST-PROZESS</text>
+  <rect x="1175" y="355" width="335" height="154" rx="8" fill="#E5F2EA" stroke="#26714B" stroke-width="2" />
+  <text x="1195" y="393" fill="#142235" font-family="Arial,sans-serif" font-size="25" font-weight="700">OpenShell-Dienst</text>
+  <text x="1195" y="428" fill="#142235" font-family="Arial,sans-serif" font-size="25" font-weight="700">Anfrageregeln prüfen</text>
+  <text x="1195" y="463" fill="#142235" font-family="Arial,sans-serif" font-size="25" font-weight="700">Platzhalter ersetzen</text>
+  <path d="M372 426 H450" fill="none" stroke="#526276" stroke-width="2.6" marker-end="url(#arrow)" />
+  <text x="450" y="343" fill="#526276" font-family="Arial,sans-serif" font-size="17" font-weight="400">Begrenztes SSH über das Gateway</text>
+  <path d="M710 431 H785" fill="none" stroke="#526276" stroke-width="2.6" marker-end="url(#arrow)" />
+  <path d="M1080 431 H1175" fill="none" stroke="#526276" stroke-width="2.6" stroke-dasharray="8 7" marker-end="url(#arrow)" />
+  <text x="1108" y="534" fill="#526276" font-family="Arial,sans-serif" font-size="20" font-weight="400">vsock</text>
+  <rect x="100" y="754" width="255" height="142" rx="8" fill="#E5F2EA" stroke="#26714B" stroke-width="2" />
+  <text x="120" y="792" fill="#142235" font-family="Arial,sans-serif" font-size="23" font-weight="700">Sie · Engineer</text>
+  <text x="120" y="825" fill="#142235" font-family="Arial,sans-serif" font-size="23" font-weight="700">Code prüfen</text>
+  <text x="120" y="858" fill="#142235" font-family="Arial,sans-serif" font-size="23" font-weight="700">Regeln freigeben</text>
+  <rect x="500" y="754" width="365" height="142" rx="8" fill="#E5F2EA" stroke="#26714B" stroke-width="2" />
+  <text x="520" y="792" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">Gateway + Zugangsdaten</text>
+  <text x="520" y="826" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">Auf dem Mac-Host</text>
+  <text x="520" y="860" fill="#142235" font-family="Arial,sans-serif" font-size="18" font-weight="700">Kein Admin-Zugriff aus der VM</text>
+  <path d="M355 824 H500" fill="none" stroke="#526276" stroke-width="2.6" marker-end="url(#arrow)" />
+  <text x="373" y="795" fill="#526276" font-family="Arial,sans-serif" font-size="20" font-weight="400">Verwalten</text>
+  <path d="M227 754 V675 H400 V550 H425" fill="none" stroke="#526276" stroke-width="2.6" marker-end="url(#arrow)" />
+  <text x="275" y="710" fill="#526276" font-family="Arial,sans-serif" font-size="22" font-weight="400">Remote-Editor · dieselben Dateien</text>
+  <path d="M865 824 H1135 V645 H1342 V509" fill="none" stroke="#526276" stroke-width="2.6" marker-end="url(#arrow)" />
+  <text x="927" y="686" fill="#526276" font-family="Arial,sans-serif" font-size="18" font-weight="400">Regeln + Zugangsdaten</text>
+  <path d="M1510 432 H1540 V1080 H1342 V1105" fill="none" stroke="#526276" stroke-width="2.6" stroke-dasharray="8 7" marker-end="url(#arrow)" />
+  <text x="1140" y="1052" fill="#526276" font-family="Arial,sans-serif" font-size="22" font-weight="400">HTTPS zu OpenAI</text>
+  <rect x="1175" y="1105" width="335" height="105" rx="8" fill="#F1F3F6" stroke="#C9D1DC" stroke-width="2" />
+  <text x="1195" y="1143" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">OpenAI API</text>
+  <text x="1195" y="1177" fill="#142235" font-family="Arial,sans-serif" font-size="24" font-weight="700">Verarbeitet die Anfrage</text>
+  <text x="74" y="960" fill="#142235" font-family="Arial,sans-serif" font-size="25" font-weight="700">Mac-Dateien, Passwortspeicher und echte Zugangsdaten bleiben außerhalb der Entwicklungs-VMs.</text>
+  <text x="55" y="1153" fill="#526276" font-family="Arial,sans-serif" font-size="23" font-weight="400">Die App sendet einen Platzhalter; OpenShell setzt den Schlüssel auf dem Mac ein.</text>
+  <text x="55" y="1191" fill="#526276" font-family="Arial,sans-serif" font-size="23" font-weight="400">Erlaubte Modellaufrufe können Kontingent verbrauchen und Kosten verursachen.</text>
+  <path d="M55 1224H1545" stroke="#C9D1DC" fill="none" />
+  <text x="55" y="1251" fill="#526276" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Lokale KI-Entwicklung / Architekturentscheidung / Roy Grossman</text>
+  <text x="1545" y="1251" fill="#526276" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end">27. November 2026</text>
+</svg>

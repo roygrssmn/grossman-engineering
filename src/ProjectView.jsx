@@ -23,7 +23,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
                 </span>
             </div>
             
-            <h1 tabIndex={-1} className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50">{title}</h1>
+            <h1 tabIndex={-1} className={`font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words ${language === 'de' ? 'hyphens-auto' : ''}`}>{title}</h1>
             
             <div className="flex flex-wrap gap-2 mb-12 border-b border-stone-200 dark:border-zinc-800 pb-12">
                 {activeProject.tags.map(tag => (
@@ -41,6 +41,10 @@ export default function ProjectView({ activeProject, navigate, language }) {
                         p: ({ node, ...props }) => {
                             void node;
                             return <p className="mb-4" {...props} />;
+                        },
+                        img: ({ node, alt, ...props }) => {
+                            void node;
+                            return <img alt={alt ?? ''} loading="lazy" decoding="async" className="block w-full h-auto rounded-lg border border-stone-200 dark:border-zinc-700 bg-white mb-3" {...props} />;
                         },
                         h3: ({ node, ...props }) => {
                             void node;
@@ -65,7 +69,7 @@ export default function ProjectView({ activeProject, navigate, language }) {
                                             navigate(internalPath, event);
                                         }
                                     } : undefined}
-                                    className="font-medium underline underline-offset-4 text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400"
+                                    className="font-medium underline underline-offset-4 text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 focus-visible:text-blue-600 dark:focus-visible:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
                                     {...props}
                                 />
                             );

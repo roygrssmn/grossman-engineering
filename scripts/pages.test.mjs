@@ -7,7 +7,7 @@ const paths = [...sitemap.matchAll(/<loc>https:\/\/grossman.engineering([^<]+)<\
 const read = path => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 
 test('every sitemap page has localized initial metadata and canonical URL', async () => {
-    assert.equal(paths.length, 22);
+    assert.equal(paths.length, 24);
     for (const path of paths) {
         const html = await read(`${path.slice(1)}.html`);
         assert.ok(html.includes(`<html lang="${path.split('/')[1]}">`), path);
@@ -69,6 +69,11 @@ if (process.env.PREVIEW_URL) {
         assert.ok(html.includes('<title>DemoLogic | Roy Grossman</title>'));
         const asset = html.match(/src="(\/assets\/[^" ]+\.js)"/)[1];
         assert.equal((await fetch(base + asset)).status, 200);
+        for (const path of ['/diagrams/openshell-workspace.svg', '/diagrams/openshell-workspace.de.svg']) {
+            const response = await fetch(base + path);
+            assert.equal(response.status, 200, path);
+            assert.match(response.headers.get('content-type'), /image\/svg\+xml/, path);
+        }
         for (const [path, destination] of [['/archive', '/en/archive'], ['/archive/', '/en/archive'], ['/project/demo-logic', '/en/project/demo-logic'], ['/project/demo-logic/', '/en/project/demo-logic']]) {
             const response = await fetch(base + path, { redirect: 'manual' });
             assert.equal(response.status, 302, path);
@@ -81,7 +86,7 @@ if (process.env.PREVIEW_URL) {
 if (process.env.DEV_URL) {
     test('Vite development deep links serve the source app without generated pages', async () => {
         const base = process.env.DEV_URL;
-        for (const path of ['/en', '/de', '/en/project/demo-logic', '/de/project/demo-logic', '/en/archive', '/de/archive', '/en/impressum', '/de/impressum', '/en/privacy', '/de/privacy']) {
+        for (const path of ['/en', '/de', '/en/project/demo-logic', '/de/project/demo-logic', '/en/project/openshell', '/de/project/openshell', '/en/archive', '/de/archive', '/en/impressum', '/de/impressum', '/en/privacy', '/de/privacy']) {
             const response = await fetch(base + path);
             assert.equal(response.status, 200, path);
             const html = await response.text();
