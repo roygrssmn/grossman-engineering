@@ -2,7 +2,7 @@ import { projectData, localize } from './selected_impact/projects.js';
 
 export const SITE_URL = 'https://grossman.engineering';
 export const languages = ['en', 'de'];
-export const pagePaths = ['/', '/archive', ...Object.keys(projectData).map(key => `/project/${key}`)];
+export const pagePaths = ['/', '/archive', '/impressum', '/privacy', ...Object.keys(projectData).map(key => `/project/${key}`)];
 
 export function getPageMetadata(routePath, language) {
     const path = '/' + routePath.split('/').filter(Boolean).join('/');
@@ -16,6 +16,12 @@ export function getPageMetadata(routePath, language) {
     if (path === '/archive') {
         title = de ? 'Projektarchiv | Roy Grossman' : 'Impact Archive | Roy Grossman';
         description = de ? 'Frühere Engineering-Führungsarbeit und technische Experimente von Roy Grossman.' : 'Earlier engineering leadership work and technical experiments by Roy Grossman.';
+    } else if (path === '/impressum') {
+        title = 'Impressum | Roy Grossman';
+        description = de ? 'Anbieter- und Kontaktangaben für grossman.engineering.' : 'Site ownership and contact details for grossman.engineering.';
+    } else if (path === '/privacy') {
+        title = de ? 'Datenschutzerklärung | Roy Grossman' : 'Privacy Policy | Roy Grossman';
+        description = de ? 'Informationen zu Hosting und Analyse auf grossman.engineering.' : 'Information about hosting and analytics on grossman.engineering.';
     } else if (project && !isNotFound) {
         title = `${localize(project.title, language)} | Roy Grossman`;
         description = localize(project.summary, language);

@@ -5,7 +5,7 @@ import MainView from './MainView.jsx';
 import ArchiveView from './ArchiveView.jsx';
 import ProjectView from './ProjectView.jsx';
 import Footer from './Footer.jsx';
-import Modals from './Modals.jsx';
+import LegalView from './LegalView.jsx';
 import NotFoundView from './NotFoundView.jsx';
 import { getPageMetadata, SITE_URL } from './pageMetadata.js';
 
@@ -25,8 +25,6 @@ export default function App() {
         const saved = localStorage.getItem('darkMode');
         return saved !== null ? JSON.parse(saved) : true;
     });
-
-    const [activeModal, setActiveModal] = useState(null); // 'impressum', 'privacy', or null
 
     const [currentPath, setCurrentPath] = useState(getInitialPath);
 
@@ -144,7 +142,10 @@ export default function App() {
     };
     
     const navigate = (path, e) => {
-        if (e) e.preventDefault();
+        if (e) {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+        }
         const newPath = `/${language}${path === '/' ? '' : path}`;
         window.history.pushState({}, '', newPath);
         setCurrentPath(newPath);
@@ -160,6 +161,8 @@ export default function App() {
         view = 'main';
     } else if (routePath === '/archive') {
         view = 'archive';
+    } else if (routePath === '/impressum' || routePath === '/privacy') {
+        view = 'legal';
     } else if (routePath.startsWith('/project/')) {
         const key = routePath.replace('/project/', '');
         if (Object.hasOwn(projectData, key)) {
@@ -189,11 +192,11 @@ export default function App() {
             
             {view === 'project' && activeProject && <ProjectView activeProject={activeProject} navigate={navigate} language={language} />}
             
+            {view === 'legal' && <LegalView page={routePath.slice(1)} language={language} navigate={navigate} />}
+
             {view === '404' && <NotFoundView navigate={navigate} language={language} />}
             
-            <Footer currentYear={currentYear} setActiveModal={setActiveModal} language={language} navigate={navigate} />
-            
-            <Modals activeModal={activeModal} setActiveModal={setActiveModal} language={language} />
+            <Footer currentYear={currentYear} language={language} navigate={navigate} />
         </div>
     );
 }

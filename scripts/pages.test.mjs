@@ -7,7 +7,7 @@ const paths = [...sitemap.matchAll(/<loc>https:\/\/grossman.engineering([^<]+)<\
 const read = path => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 
 test('every sitemap page has localized initial metadata and canonical URL', async () => {
-    assert.equal(paths.length, 18);
+    assert.equal(paths.length, 22);
     for (const path of paths) {
         const html = await read(`${path.slice(1)}.html`);
         assert.ok(html.includes(`<html lang="${path.split('/')[1]}">`), path);
@@ -21,6 +21,16 @@ test('every sitemap page has localized initial metadata and canonical URL', asyn
     assert.ok(project.includes('<title>DemoLogic | Roy Grossman</title>'));
     assert.ok(project.includes('property="og:type" content="article"'));
     assert.ok((await read('de/archive.html')).includes('<title>Projektarchiv | Roy Grossman</title>'));
+    for (const [file, title] of [
+        ['en/impressum.html', 'Impressum | Roy Grossman'],
+        ['de/impressum.html', 'Impressum | Roy Grossman'],
+        ['en/privacy.html', 'Privacy Policy | Roy Grossman'],
+        ['de/privacy.html', 'Datenschutzerklärung | Roy Grossman'],
+    ]) {
+        const html = await read(file);
+        assert.ok(html.includes(`<title>${title}</title>`), file);
+        assert.ok(html.includes('property="og:type" content="website"'), file);
+    }
 });
 
 test('404 fallbacks are localized, nonindexable and usable without JavaScript', async () => {
@@ -71,7 +81,7 @@ if (process.env.PREVIEW_URL) {
 if (process.env.DEV_URL) {
     test('Vite development deep links serve the source app without generated pages', async () => {
         const base = process.env.DEV_URL;
-        for (const path of ['/en', '/de', '/en/project/demo-logic', '/de/project/demo-logic', '/en/archive', '/de/archive']) {
+        for (const path of ['/en', '/de', '/en/project/demo-logic', '/de/project/demo-logic', '/en/archive', '/de/archive', '/en/impressum', '/de/impressum', '/en/privacy', '/de/privacy']) {
             const response = await fetch(base + path);
             assert.equal(response.status, 200, path);
             const html = await response.text();
