@@ -1,32 +1,48 @@
 # Grossman Engineering
 
-My engineering portfolio at [grossman.engineering](https://grossman.engineering), covering team leadership, software delivery and hands-on projects.
+My engineering portfolio at [grossman.engineering](https://grossman.engineering). It accompanies my CV with case studies about team leadership, quality engineering and the software I build.
 
-Built with React, Vite and Tailwind CSS, hosted on Cloudflare Workers. English and German, with light and dark modes.
+## Features & Technical Highlights
 
-## Run locally
+- **Tech Stack:** React, Vite and Tailwind CSS, hosted on Cloudflare Workers.
+- **Case Studies:** Leadership work and hands-on projects, with diagrams and links to the code where available.
+- **Languages & Themes:** English and German, with light and dark modes. Language and theme preferences are saved in the browser.
+- **Accessibility:** Keyboard focus indicators, a skip-to-content link and reduced-motion support.
+- **Design:** Serif headings, a blue accent on hover and keyboard focus, and stacked cards on mobile.
 
-Use Node.js 24.
+## Installation & Setup
+
+Use Node.js 24 and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually `http://localhost:5173`.
-
-## Commands
+Open the local URL printed in the terminal.
 
 | Command | What it does |
 | --- | --- |
 | `npm run lint` | Check the code |
 | `npm test` | Build and run tests |
 | `npm run build` | Create the site in `dist/` |
-| `npm run preview` | Build and check locally with Wrangler |
-| `npm run deploy` | Build and publish to Cloudflare Workers |
+| `npm run preview` | Build and preview locally with Wrangler |
 
-## Content
+## Editing the Site
 
-Keep English and German copy in sync. Case studies use paired Markdown files, registered in `src/selected_impact/projects.js`. When adding one, update both language URLs in `public/sitemap.xml` and the expected page count in `scripts/pages.test.mjs`.
+- **Homepage:** `src/HeroSection.jsx` and the section components in `src/`.
+- **Case studies:** Paired English and German Markdown files in `src/selected_impact/` and `src/archived_impact/`, registered in `src/selected_impact/projects.js`.
+- **Expertise:** `src/areas_of_expertise/competencies.js`.
+- **Contact email:** `src/contactInfo.js`.
+
+Keep both languages in sync. When adding a case study, update both language URLs in `public/sitemap.xml` and the expected page count in `scripts/pages.test.mjs`.
+
+## Deployment
+
+To build and publish to Cloudflare Workers:
+
+```bash
+npm run deploy
+```
 
 See [maintenance notes](MAINTENANCE.md) for routing checks, security headers and the dependency override.
