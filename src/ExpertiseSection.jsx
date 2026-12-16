@@ -4,7 +4,7 @@ import { BrainCircuit, Layers, Users } from 'lucide-react';
 function CompetencyIcon({ id }) {
     const props = { className: 'w-6 h-6 mb-4 text-zinc-900 dark:text-zinc-50', strokeWidth: 1.5 };
     if (id === 'engineering-leadership') return <Users {...props} />;
-    if (id === 'quality-architecture') return <Layers {...props} />;
+    if (id === 'software-architecture') return <Layers {...props} />;
     return <BrainCircuit {...props} />;
 }
 

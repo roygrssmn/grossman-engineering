@@ -1,6 +1,6 @@
 # Grossman Engineering
 
-My engineering portfolio at [grossman.engineering](https://grossman.engineering). It accompanies my CV with case studies about team leadership, quality engineering and the software I build.
+My engineering portfolio at [grossman.engineering](https://grossman.engineering). It accompanies my CV with case studies about applied AI, engineering leadership and the software I build.
 
 ## Features & Technical Highlights
 
