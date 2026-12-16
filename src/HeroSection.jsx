@@ -1,8 +1,9 @@
 export default function HeroSection({ language, navigate }) {
     const copy = language === 'en' ? {
-        eyebrow: 'Roy Grossman · Berlin · Engineering & Quality Leader · Applied AI',
+        eyebrow: 'Roy Grossman · Berlin · Applied AI · Engineering Leadership',
         headline: 'I build software and the teams behind it.',
-        introduction: 'Engineering and quality leader with 15+ years in software delivery, quality engineering, and automation. Today I also build and operate AI-enabled products. Through Demo Radar and DemoLogic, I connect model evaluation, software architecture, and production delivery—with the same attention to evidence, ownership, and failure handling that shapes my leadership work.',
+        background: 'I have 15+ years of experience in software delivery, quality engineering and automation. As Director of QA Engineering at Wooga, I grew the QA organization from one person to 20 and launched an internal AI enablement program. At Architrave, I led two multidisciplinary product teams with ten people in total.',
+        currentWork: 'Today I build and run Demo Radar, which turns Berlin’s public demonstration notices into searchable listings and mapped routes. I use rules to correct common route errors and AI agents to investigate ambiguous street names. I built DemoLogic to suggest tags and draft daily summaries for review.',
         work: 'View selected work',
         contact: 'Get in touch',
         focus: 'Continuing the AI Engineering course at neue fische × SPICED Academy, with expected completion in February 2027, while developing Demo Radar and DemoLogic.',
@@ -15,9 +16,10 @@ export default function HeroSection({ language, navigate }) {
             ['Developer platform scale', '≈1B', 'monthly downloads', 'developer-platform']
         ]
     } : {
-        eyebrow: 'Roy Grossman · Berlin · Engineering- & Quality-Leader · Angewandte KI',
+        eyebrow: 'Roy Grossman · Berlin · Angewandte KI · Führung im Engineering',
         headline: 'Ich entwickle Software und baue die Teams dahinter auf.',
-        introduction: 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Quality Engineering und Automatisierung. Heute entwickle und betreibe ich auch Produkte mit KI-Funktionen. Mit Demo Radar und DemoLogic verbinde ich Modellevaluation, Softwarearchitektur und Produktivbetrieb – mit demselben Blick auf belastbare Ergebnisse, klare Verantwortung und den Umgang mit Fehlern wie in meiner Führungsarbeit.',
+        background: 'Seit über 15 Jahren arbeite ich in den Bereichen Software Delivery, Quality Engineering und Automatisierung. Als Director of QA Engineering bei Wooga habe ich die QA-Organisation von einer auf 20 Personen ausgebaut und ein internes Programm für den Einsatz von KI gestartet. Bei Architrave habe ich zwei multidisziplinäre Produktteams mit insgesamt zehn Personen geleitet.',
+        currentWork: 'Heute entwickle und betreibe ich Demo Radar. Die Plattform macht Berlins öffentliche Versammlungsdaten durchsuchbar und zeigt die Routen auf einer Karte. Häufige Fehler in den Routenangaben korrigiere ich mit Regeln. Bei mehrdeutigen Straßennamen helfen mir KI-Agenten. Für Demo Radar habe ich DemoLogic entwickelt. Der Dienst schlägt Tags vor und erstellt Entwürfe für tägliche Zusammenfassungen zur Prüfung.',
         work: 'Ausgewählte Projekte',
         contact: 'Kontakt aufnehmen',
         focus: 'Weiterbildung in KI-Engineering an der neue fische × SPICED Academy mit geplantem Abschluss im Februar 2027 und Weiterentwicklung von Demo Radar und DemoLogic.',
@@ -39,9 +41,10 @@ export default function HeroSection({ language, navigate }) {
             <h1 tabIndex={-1} className={`font-serif text-4xl sm:text-5xl ${language === 'de' ? 'md:text-[clamp(2.5rem,5vw,4.25rem)]' : 'md:text-6xl lg:text-7xl'} leading-[1.08] tracking-tight mb-8 text-zinc-900 dark:text-zinc-50 break-words hyphens-none text-balance`}>
                 {copy.headline}
             </h1>
-            <p className="text-xl text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-3xl">
-                {copy.introduction}
-            </p>
+            <div className="space-y-4 text-xl text-zinc-600 dark:text-zinc-300 font-light leading-relaxed max-w-3xl">
+                <p>{copy.background}</p>
+                <p>{copy.currentWork}</p>
+            </div>
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <a href="#portfolio" className="inline-flex justify-center items-center px-6 py-3 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium rounded-lg hover:opacity-90 transition-opacity shadow-sm">
                     {copy.work}

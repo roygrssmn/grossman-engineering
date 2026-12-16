@@ -9,8 +9,8 @@ export default function ContactSection({ language }) {
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-300 mb-8 max-w-xl mx-auto leading-relaxed">
                     {language === 'en'
-                        ? 'I am interested in engineering leadership roles focused on quality, delivery, and team development, as well as hands-on AI engineering and AI leadership roles.'
-                        : 'Ich interessiere mich für Führungsaufgaben im Engineering mit Schwerpunkt auf Qualität, Softwareauslieferung und Teamentwicklung. Mich interessieren auch die praktische Entwicklung von KI-Anwendungen und Führungsaufgaben im KI-Bereich.'}
+                        ? 'I’m looking for my next role as an AI engineer or in engineering leadership. I’m particularly interested in building and evaluating AI systems.'
+                        : 'Ich suche eine neue Aufgabe als AI Engineer oder als Führungskraft im Engineering. Besonders reizt mich, KI-Systeme zu entwickeln und zu bewerten.'}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center px-6 py-3 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium rounded-lg hover:opacity-90 transition-opacity shadow-sm">
