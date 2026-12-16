@@ -19,8 +19,8 @@ export default function ArchiveView({ language, projectData, navigate }) {
                 </h1>
                 <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
                     {language === 'en'
-                        ? 'Earlier leadership work and technical experiments that still inform how I build and lead today.'
-                        : 'Frühere Führungsarbeit und technische Experimente, die meine heutige Arbeit weiterhin prägen.'}
+                        ? 'Earlier technical experiments that still inform how I build and lead today.'
+                        : 'Frühere technische Experimente, die meine heutige Arbeit weiterhin prägen.'}
                 </p>
             </header>
 

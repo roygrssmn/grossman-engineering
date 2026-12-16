@@ -9,7 +9,7 @@ Als Director of QA Engineering baute ich die QA-Organisation von einer auf 20 Pe
 Ich leitete die unternehmensweite Qualitäts- und Automatisierungsstrategie und verband Organisationsdesign mit konkreten Verbesserungen an Tools und Delivery:
 
 - Qualitätsexpertise direkt in Spieleentwicklungsteams verankert
-- Automatisierung entlang der Delivery-Pipeline ausgebaut
+- Woogas internes KI-Programm gestartet, gemeinsam mit dem Engineering-Team Cursor und Qodo bewertet und Teams dabei unterstützt, Ideen mit kleinen Machbarkeitsstudien zu erproben
 - **Shift Left** vorangetrieben, indem Feedback durch bessere Entwicklung, Testbarkeit und CI-Praktiken nach vorne verlagert wurde
 - QA-Fachkräfte eingestellt und regelmäßig Einzelgespräche, Leistungsbeurteilungen und Gespräche zur beruflichen Entwicklung geführt
 - Führungs- und Karrierestrukturen mit dem Wachstum der QA-Organisation aufgebaut

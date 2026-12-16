@@ -12,8 +12,8 @@ import ragEn from '../archived_impact/rag.md?raw';
 import ragDe from '../archived_impact/rag.de.md?raw';
 import homelabEn from '../archived_impact/homelab.md?raw';
 import homelabDe from '../archived_impact/homelab.de.md?raw';
-import leadershipEn from '../archived_impact/leadership.md?raw';
-import leadershipDe from '../archived_impact/leadership.de.md?raw';
+import leadershipEn from './leadership.md?raw';
+import leadershipDe from './leadership.de.md?raw';
 
 export const localize = (value, language) => {
     if (typeof value === 'string') return value;
@@ -63,27 +63,6 @@ export const projectData = {
             de: demoRadarDe
         }
     },
-    framework: {
-        company: 'Wooga',
-        title: {
-            en: 'Quality Engineering at Scale',
-            de: 'Quality Engineering in großem Maßstab'
-        },
-        role: {
-            en: 'Director, QA Engineering',
-            de: 'Director, QA Engineering'
-        },
-        tags: ['Shift Left', 'Automation', 'SDLC'],
-        links: [],
-        summary: {
-            en: 'Scaled a QA organisation from 1 to 20 and advanced Shift Left through a company-wide quality and automation strategy, helping shorten the release pipeline from four weeks to two.',
-            de: 'Aufbau einer QA-Organisation von 1 auf 20 und Verankerung von Shift Left durch eine unternehmensweite Qualitäts- und Automatisierungsstrategie – als Beitrag zur Verkürzung der Release-Pipeline von vier auf zwei Wochen.'
-        },
-        content: {
-            en: frameworkEn,
-            de: frameworkDe
-        }
-    },
     'demo-logic': {
         title: { en: 'DemoLogic', de: 'DemoLogic' },
         cardTitle: {
@@ -108,10 +87,56 @@ export const projectData = {
             }
         ],
         summary: {
-            en: 'Comparing models and providers, measuring quality and review effort, and integrating the selected approach into staff workflows.',
-            de: 'Modelle und Anbieter vergleichen, Qualität und Prüfaufwand messen und den gewählten Ansatz in die Arbeitsabläufe der Mitarbeitenden integrieren.'
+            en: 'I built and deployed DemoLogic to suggest tags for Demo Radar. I compared language models with simpler baselines and evaluated precision, recall and coverage. Qwen and Gemini met all three targets on previously reviewed examples. Both fell short on recall when tested on fresh data. Suggestions require human approval before publication. A separate trial showed no clear time savings over manual tagging.',
+            de: 'Ich habe DemoLogic entwickelt und in Betrieb genommen, um Tags für Demo Radar vorzuschlagen. Ich verglich Sprachmodelle mit einfacheren Verfahren und prüfte Präzision, Recall und Abdeckung. Bei bereits geprüften Beispielen erreichten Qwen und Gemini alle drei Ziele. Bei neuen Daten verfehlten beide das Recall-Ziel. Die Vorschläge müssen vor der Veröffentlichung von einem Menschen freigegeben werden. Ein separater Test zeigte keinen klaren Zeitvorteil gegenüber der manuellen Tagvergabe.'
         },
         content: { en: demoLogicEn, de: demoLogicDe }
+    },
+    framework: {
+        company: 'Wooga',
+        title: {
+            en: 'Quality Engineering at Scale',
+            de: 'Quality Engineering in großem Maßstab'
+        },
+        role: {
+            en: 'Director, QA Engineering',
+            de: 'Director, QA Engineering'
+        },
+        tags: ['Shift Left', 'Automation', 'SDLC'],
+        links: [],
+        summary: {
+            en: 'Scaled a QA organisation from 1 to 20 and advanced Shift Left through a company-wide quality and automation strategy, helping shorten the release pipeline from four weeks to two.',
+            de: 'Aufbau einer QA-Organisation von 1 auf 20 und Verankerung von Shift Left durch eine unternehmensweite Qualitäts- und Automatisierungsstrategie – als Beitrag zur Verkürzung der Release-Pipeline von vier auf zwei Wochen.'
+        },
+        content: {
+            en: frameworkEn,
+            de: frameworkDe
+        }
+    },
+    leadership: {
+        company: 'Architrave',
+        cardTitle: {
+            en: 'Leading multidisciplinary engineering teams',
+            de: 'Multidisziplinäre Engineering-Teams führen'
+        },
+        title: {
+            en: 'Engineering Leadership',
+            de: 'Engineering Leadership'
+        },
+        role: {
+            en: 'Engineering Manager',
+            de: 'Engineering Manager'
+        },
+        tags: [{ en: 'Team Leadership', de: 'Teamführung' }, { en: 'Product Delivery', de: 'Produktentwicklung' }, 'Mentoring'],
+        links: [],
+        summary: {
+            en: 'I led two product teams with 10 people in total across backend, frontend, DevOps and QA. I coached team members, clarified responsibilities and helped the teams connect roadmap priorities to business goals.',
+            de: 'Ich leitete zwei Produktteams mit insgesamt zehn Personen aus Backend, Frontend, DevOps und QA. Ich coachte einzelne Teammitglieder, klärte Zuständigkeiten und half den Teams, die Prioritäten ihrer Roadmap mit den Geschäftszielen zu verbinden.'
+        },
+        content: {
+            en: leadershipEn,
+            de: leadershipDe
+        }
     },
     openshell: {
         title: {
@@ -128,11 +153,7 @@ export const projectData = {
             { en: 'Architecture', de: 'Architektur' },
             { en: 'Access Control', de: 'Zugriffskontrolle' }
         ],
-        links: [{
-            type: 'github',
-            url: 'https://github.com/roygrssmn/openshell-dev-guide',
-            label: { en: 'Explore the guide', de: 'Zum Leitfaden' }
-        }],
+        links: [],
         summary: {
             en: 'I designed and documented a local OpenShell workflow for coding agents, using one checkout per repository. I added configuration examples, startup helpers and recovery instructions, with real application keys and gateway administration kept on the host.',
             de: 'Ich habe einen lokalen OpenShell-Workflow für Coding-Agenten mit einem Checkout pro Repository entworfen und dokumentiert. Dazu habe ich Konfigurationsbeispiele, Startskripte und Anleitungen zur Wiederherstellung erstellt. Echte Anwendungsschlüssel und die Gateway-Administration bleiben auf dem Host.'
@@ -179,27 +200,6 @@ export const projectData = {
         content: {
             en: ragEn,
             de: ragDe
-        }
-    },
-    leadership: {
-        archived: true,
-        title: {
-            en: 'Engineering Leadership',
-            de: 'Engineering Leadership'
-        },
-        role: {
-            en: 'Engineering Manager',
-            de: 'Engineering Manager'
-        },
-        tags: ['Team Leadership', 'Product Delivery', 'Mentoring'],
-        links: [],
-        summary: {
-            en: 'Earlier leadership work across two multidisciplinary product teams, with lessons in ownership, communication, and organizational change.',
-            de: 'Frühere Führungsarbeit mit zwei multidisziplinären Produktteams – mit Erkenntnissen zu Verantwortung, Kommunikation und organisatorischem Wandel.'
-        },
-        content: {
-            en: leadershipEn,
-            de: leadershipDe
         }
     },
     homelab: {

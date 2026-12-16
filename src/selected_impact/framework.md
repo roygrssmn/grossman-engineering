@@ -9,7 +9,7 @@ As Director of QA Engineering, I grew the QA organization from one person to 20 
 I led the company-wide quality and automation strategy, connecting team design with practical improvements to tooling and delivery:
 
 - Embedded quality expertise inside game teams
-- Expanded automation across the delivery pipeline
+- Launched Wooga’s AI enablement program, evaluated Cursor and Qodo with Engineering, and helped teams test ideas through small proofs of concept
 - Advanced **Shift Left** by moving feedback earlier through stronger development, testability, and CI practices
 - Hired QA engineers and held regular one-on-ones, performance reviews, and career-planning conversations
 - Built leadership and career structures as the QA organization grew
