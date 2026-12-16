@@ -10,13 +10,17 @@ I compared keyword and regex rules, TF-IDF classifiers with logistic regression,
 
 Recurring event groups were kept together when splitting the data to reduce leakage. I measured precision, recall, suggestion coverage, and complete tag-set agreement. Failures and abstentions remained visible. Reference-label review and model tuning had separate stages, with their limitations recorded.
 
+One example that stuck with me was a demonstration about pig welfare. The NLI classifier suggested Human Rights, while the reviewed category was Environment. I tried a made-up example to check the scoring method. The model was almost entirely neutral, but the score ignored that possibility and made weak evidence look convincing.
+
 ## What the evidence changed
 
 On the original **121-group final comparison**, F1 was **33.7% for regex, 39.7% for TF-IDF, and 65.5% for Qwen**. None met the combined project targets of 80% precision, 80% recall, and 95% coverage.
 
-After further rubric development, a separate **34-case fresh check** gave Qwen **87.0% precision and 73.4% recall**, and Gemini **87.5% precision and 76.6% recall**. Both reached 97.1% coverage, but neither met the recall target. These are separate studies, not one improvement curve. References came from one reviewer and sometimes required interpretation or extra context.
+With the revised tagging guidelines (Rubric v4), Qwen and Gemini met all three targets on **54 previously reviewed cases**.
 
-In the documented deployment, Qwen on Hetzner supplied suggestions and Gemini was disabled in production. Staff approval was retained. The [evaluation reports](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) explain the results and their limits.
+In a separate check on **34 new cases**, Qwen achieved **87.0% precision and 73.4% recall**, and Gemini **87.5% precision and 76.6% recall**. Both reached 97.1% coverage, but neither met the recall target. These are separate studies, not one improvement curve. References came from one reviewer and sometimes required interpretation or extra context.
+
+I initially used Qwen on Hetzner for tag suggestions. In December 2026, I switched the default for new tag suggestions and daily briefings to OpenAI Sol 6.2. The results above cover the earlier models. The [evaluation reports](https://github.com/demo-radar/demo-radar-logic/blob/main/docs/results/README.md) explain the results and their limits.
 
 ## Measuring productivity as well as quality
 
@@ -28,7 +32,7 @@ The small, different batches and possible learning effects did not establish rel
 
 I deployed DemoLogic as a private, authenticated service alongside Demo Radar. It validates requests and responses, saves answers and usage, and retains recovery state across restarts. Stable request identities allow saved answers to be retrieved without another model call. Uncertain outcomes pause work for investigation.
 
-Demo Radar owns event selection, staff permissions, background jobs, and publication. DemoLogic owns inference and draft preparation. Suggestions are reviewed before publication. This boundary keeps model changes separate from application permissions and editorial decisions.
+Demo Radar owns event selection, staff permissions, background jobs, and publication. DemoLogic owns inference and draft preparation. Tag suggestions require approval before publication. This boundary keeps model changes separate from application permissions and editorial decisions.
 
 ## Public code and reproducibility
 

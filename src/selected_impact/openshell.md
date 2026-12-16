@@ -16,7 +16,7 @@ I organized the workflow around one checkout per repository inside OpenShell. Co
 
 VS Code opened my files, but its terminal would not start. The `forkpty` error came from two blocked device paths: `/dev/ptmx` and `/dev/pts`. I allowed those paths, backed up my work, recreated the VM and restored the backup. Then I checked that the terminal worked and that my Git history and uncommitted changes were still there.
 
-For Jupyter, I used the taxi notebook as a practical check. All 18 cells ran in the project environment, including model training and local MLflow registration, without changing the notebook source.
+For Jupyter, I used the taxi notebook as a practical check. All 18 code cells ran in the project environment, including model training and local MLflow registration, without changing the notebook source.
 
 I also added tests for startup failures, leftover processes and loading configuration. Those tests use fake services and settings. I checked VS Code and Jupyter in the running workspace.
 
@@ -29,4 +29,4 @@ I see sandboxed development environments becoming an important foundation for co
 > * **Scope:** Local development on an Apple silicon Mac, using native OpenShell 0.1.10
 > * **My contribution:** Workflow design, integration, configuration examples, helpers, tests and operational documentation
 > * **Examples:** Demo Radar, DemoLogic and Jupyter notebooks
-> * **Limits:** The documented boundaries describe the intended design, not a security guarantee. The guide records [tested paths and known limits](https://github.com/roygrssmn/openshell-dev-guide/blob/main/INSTALL.md#known-limits).
+> * **Limits:** The documented boundaries describe the intended design, not a security guarantee. The guide records tested paths and known limits.

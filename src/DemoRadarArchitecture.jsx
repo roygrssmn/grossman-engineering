@@ -6,7 +6,7 @@ export default function DemoRadarArchitecture({ language }) {
             ['Python / FastAPI', 'PostgreSQL / PostGIS and Redis'],
             ['React / TypeScript', 'Searchable list, map, and routes']
         ],
-        review: 'DemoLogic → validated suggestions and briefing drafts → staff review → approved publication',
+        review: 'DemoLogic tags require human approval. Daily briefings are reviewed by default and can be published automatically after validation.',
         boundary: 'Demo Radar records approved changes. Its routing pipeline calculates the final coordinates.'
     } : {
         title: 'Demo Radar: Daten- und Prüfablauf',
@@ -15,7 +15,7 @@ export default function DemoRadarArchitecture({ language }) {
             ['Python / FastAPI', 'PostgreSQL / PostGIS und Redis'],
             ['React / TypeScript', 'Durchsuchbare Liste, Karte und Routen']
         ],
-        review: 'DemoLogic → validierte Vorschläge und Berichtsentwürfe → menschliche Prüfung → freigegebene Veröffentlichung',
+        review: 'Tag-Vorschläge von DemoLogic erfordern eine manuelle Freigabe. Tagesberichte werden standardmäßig von Menschen geprüft. Optional kann Demo Radar sie nach erfolgreicher Validierung automatisch veröffentlichen.',
         boundary: 'Demo Radar protokolliert freigegebene Änderungen. Die Routenverarbeitung berechnet die endgültigen Koordinaten.'
     };
 

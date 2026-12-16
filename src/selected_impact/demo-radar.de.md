@@ -24,7 +24,7 @@ Ich nutze KI für Backoffice-Aufgaben, bei denen Vorschläge die Prüfung unters
 
 - **Themen-Tags:** DemoLogic schlägt maximal zwei Tags aus einem freigegebenen Katalog vor. Vorschläge werden vor der Veröffentlichung geprüft. Die Wiederverwendung für wiederkehrende Veranstaltungen erfordert eine ausdrückliche Freigabe.
 - **Tagesberichte:** DemoLogic erstellt deutsche Entwürfe aus ausgewählten Veranstaltungsdaten. Demo Radar übernimmt Prüfung, DeepL-Übersetzung und Veröffentlichung in beiden Sprachen.
-- **Schwierige Routen:** Unabhängig von DemoLogic habe ich Werkzeuge für die Routenassistenz entwickelt, die Routenbeschreibung, Wegpunkte und Fehlerdetails für Korrekturvorschläge durch ein Sprachmodell aufbereiten. Der manuelle Ablauf erfordert eine Prüfung und einen Dry Run vor dem Import. Anschließend verarbeitet die bestehende Pipeline mit OpenStreetMap und OpenRouteService die geprüften Ankerpunkte.
+- **Schwierige Routen:** Ich habe einen KI-gestützten Ablauf entwickelt, der vorgeschlagene Routenkorrekturen mit OpenStreetMap und OpenRouteService prüft. Schlägt die Routenberechnung fehl, erhält das Modell die Fehlermeldung und den vorherigen Vorschlag, um ihn zu verbessern. Unklare Fälle prüfe ich selbst.
 - **Guardrails:** Modellausgaben werden validiert, Prüfentscheidungen erfasst und angewandte Änderungen protokolliert. Die Routenassistenz darf Adresstext vorschlagen, schreibt aber keine endgültigen Koordinaten.
 
 Ich prüfe Backoffice-Aufgaben selbst. Dabei sehe ich, welche Vorschläge helfen und welche korrigiert werden müssen.

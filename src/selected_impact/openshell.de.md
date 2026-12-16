@@ -16,7 +16,7 @@ Der Workflow nutzt einen Checkout pro Repository innerhalb von OpenShell. Codex,
 
 VS Code öffnete meine Dateien, aber das Terminal startete nicht. Hinter dem `forkpty`-Fehler steckten zwei gesperrte Gerätepfade: `/dev/ptmx` und `/dev/pts`. Ich gab genau diese Pfade frei, sicherte meine Arbeit, erstellte die VM neu und spielte die Sicherung zurück. Danach prüfte ich, ob das Terminal funktionierte und meine Git-Historie sowie die nicht committeten Änderungen noch da waren.
 
-Als Praxistest für Jupyter verwendete ich das Taxi-Notebook. Alle 18 Zellen liefen in der Projektumgebung, einschließlich Modelltraining und lokaler MLflow-Registrierung, ohne den Notebook-Code zu ändern.
+Als Praxistest für Jupyter verwendete ich das Taxi-Notebook. Alle 18 Codezellen liefen in der Projektumgebung, einschließlich Modelltraining und lokaler MLflow-Registrierung, ohne den Notebook-Code zu ändern.
 
 Für die Hilfsskripte habe ich außerdem Tests für fehlgeschlagene Starts, zurückgebliebene Prozesse und das Laden der Konfiguration ergänzt. Die Tests nutzen simulierte Dienste und Einstellungen. VS Code und Jupyter habe ich direkt in der laufenden Umgebung geprüft.
 
@@ -29,4 +29,4 @@ Ich sehe Entwicklungsumgebungen mit Sandboxing als eine zunehmend wichtige Grund
 > * **Umfang:** Lokale Entwicklung auf einem Apple-Silicon-Mac mit nativem OpenShell 0.1.10
 > * **Mein Beitrag:** Workflow-Design, Integration, Konfigurationsbeispiele, Hilfsskripte, Tests und Betriebsdokumentation
 > * **Beispiele:** Demo Radar, DemoLogic und Jupyter-Notebooks
-> * **Grenzen:** Die dokumentierten Zugriffsgrenzen beschreiben das vorgesehene Konzept, keine Sicherheitsgarantie. Der Leitfaden hält [geprüfte Abläufe und bekannte Einschränkungen](https://github.com/roygrssmn/openshell-dev-guide/blob/main/INSTALL.md#known-limits) fest.
+> * **Grenzen:** Die dokumentierten Zugriffsgrenzen beschreiben das vorgesehene Konzept, keine Sicherheitsgarantie. Der Leitfaden hält geprüfte Abläufe und bekannte Einschränkungen fest.

@@ -24,7 +24,7 @@ I use AI in back-office tasks where suggestions can support review:
 
 - **Topic tags:** DemoLogic proposes up to two tags from an approved catalog. Suggestions are reviewed before publication. Reuse for recurring events requires explicit approval.
 - **Daily briefings:** DemoLogic prepares German drafts from selected event records. Demo Radar handles review, DeepL translation, and publication in both languages.
-- **Difficult routes:** separate from DemoLogic, I built route-assistance tooling that prepares source text, waypoints, and failure details for a language model to propose corrections. The manual workflow requires review and a dry run before import. The existing OpenStreetMap and OpenRouteService pipeline then processes the reviewed anchors.
+- **Difficult routes:** I built an AI-assisted workflow that uses OpenStreetMap and OpenRouteService to validate proposed route corrections. When a route fails, the model receives the error and previous attempt to refine its suggestion. I review ambiguous cases.
 - **Guardrails:** model output is validated, review decisions are recorded, and applied changes have an audit trail. Route assistance may suggest address text, but it does not write final coordinates.
 
 I review back-office work myself, so I can see which suggestions help and which need correction.
