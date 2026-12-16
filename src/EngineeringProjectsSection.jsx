@@ -38,14 +38,32 @@ const taxiContent = {
     },
 };
 
+const northstarContent = {
+    en: {
+        title: 'Northstar: Do ten documents need RAG?',
+        summary: 'I built Northstar, a support assistant that answers questions about fictional company policies and cites its sources.',
+        focus: 'With only ten documents, I questioned whether I needed RAG at all. I compared retrieval against giving the model all the passages that passed the safety checks, then tested two different models.',
+        evaluation: 'The retrieval pipeline scored 6/16 on answer-or-refuse decisions. With full context, GPT-5.4 mini scored 13/16 and 15/16, and GPT-6.2 Sol scored 16/16 in a single run.',
+        technologies: ['RAG', 'Model Evaluation', 'Architecture'],
+        stack: 'Methods',
+    },
+    de: {
+        title: 'Northstar: Brauche ich für zehn Dokumente überhaupt RAG?',
+        summary: 'Ich habe Northstar entwickelt, einen Support-Assistenten, der Fragen zu fiktiven Unternehmensrichtlinien beantwortet und seine Quellen nennt.',
+        focus: 'Bei nur zehn Dokumenten fragte ich mich, ob ich RAG überhaupt brauche. Ich verglich die gezielte Suche nach Textstellen mit einem Ansatz, bei dem das Modell alle Textstellen erhielt, die die Sicherheitsprüfung bestanden hatten. Anschließend testete ich zwei verschiedene Modelle.',
+        evaluation: 'Bei 6 von 16 Fragen entschied die Retrieval-Pipeline richtig, ob sie antworten oder die Antwort verweigern sollte. Mit vollständigem Kontext traf GPT-5.4 mini in zwei Durchläufen 13 bzw. 15 von 16 Entscheidungen richtig. GPT-6.2 Sol traf in einem einzigen Durchlauf mit vollständigem Kontext alle 16 Entscheidungen richtig.',
+        technologies: ['RAG', 'Modellevaluation', 'Architektur'],
+        stack: 'Methoden',
+    },
+};
+
 export default function EngineeringProjectsSection({ language }) {
     const copy = content[language] ?? content.en;
     const projects = [
         {
-            id: 'king-county',
-            ...copy,
-            technologies,
-            url: 'https://github.com/roy-nfisch/king-county-house-price-app',
+            id: 'northstar',
+            url: 'https://github.com/roy-nfisch/northstar-support-rag',
+            ...(northstarContent[language] ?? northstarContent.en),
         },
         {
             id: 'nyc-taxi',
@@ -53,6 +71,12 @@ export default function EngineeringProjectsSection({ language }) {
             technologies: ['Python', 'Batch ETL / ELT', 'DuckDB / SQL', 'Data Quality', 'Prefect', 'Docker', 'Automated Testing'],
             stack: language === 'de' ? 'Kompetenzen und Technologien' : 'Skills and technologies',
             url: 'https://github.com/roy-nfisch/nyc-taxi-revenue-data-pipeline',
+        },
+        {
+            id: 'king-county',
+            ...copy,
+            technologies,
+            url: 'https://github.com/roy-nfisch/king-county-house-price-app',
         },
     ];
 
@@ -64,25 +88,40 @@ export default function EngineeringProjectsSection({ language }) {
             <div className="space-y-6">
                 {projects.map(project => (
                     <article key={project.id}>
-                        <a href={project.url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${project.id}-title ${project.id}-action`} className="group block bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl p-6 md:p-8 hover:border-zinc-400 dark:hover:border-zinc-500 shadow-sm hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
+                        <CourseCard project={project}>
                             <p className="text-xs font-semibold tracking-wide uppercase text-zinc-600 dark:text-zinc-300 mb-4">{copy.context}</p>
                             <h3 id={`${project.id}-title`} className="font-serif text-2xl leading-snug text-zinc-900 dark:text-zinc-50 mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{project.title}</h3>
                             <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">{project.summary}</p>
-                            <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">{project.focus}</p>
-                            <ul aria-label={project.stack ?? copy.stack} className="flex flex-wrap gap-2 mb-6">
+                            <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">{project.focus}</p>
+                            {project.evaluation && <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed mt-3">{project.evaluation}</p>}
+                            <ul aria-label={project.stack ?? copy.stack} className="flex flex-wrap gap-2 mt-6">
                                 {project.technologies.map(technology => (
                                     <li key={technology} className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 bg-stone-100 dark:bg-zinc-800 px-2 py-1 rounded">{technology}</li>
                                 ))}
                             </ul>
-                            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">{project.limitation}</p>
-                            <span id={`${project.id}-action`} className="inline-flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">
+                            {project.limitation && (
+                                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-6">{project.limitation}</p>
+                            )}
+                            <span id={`${project.id}-action`} className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">
                                 {copy.link}
                                 <span aria-hidden="true">↗</span>
                             </span>
-                        </a>
+                        </CourseCard>
                     </article>
                 ))}
             </div>
         </section>
+    );
+}
+
+function CourseCard({ project, children }) {
+    const styles = 'block bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl p-6 md:p-8 shadow-sm';
+
+    return (
+        <a href={project.url} target="_blank" rel="noopener noreferrer"
+            aria-labelledby={`${project.id}-title ${project.id}-action`}
+            className={`group ${styles} hover:border-zinc-400 dark:hover:border-zinc-500 hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400`}>
+            {children}
+        </a>
     );
 }
