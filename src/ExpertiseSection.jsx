@@ -10,7 +10,7 @@ function CompetencyIcon({ id }) {
 
 export default function ExpertiseSection({ language }) {
     return (
-        <section id="expertise" className="mb-20 md:mb-32">
+        <section id="expertise" className="scroll-mt-28 mb-20 md:mb-32">
             <h2 className="font-serif text-3xl mb-8 md:mb-12 border-b border-stone-200 dark:border-zinc-800 pb-4 text-zinc-900 dark:text-zinc-50">
                 {language === 'en' ? 'Areas of Expertise' : 'Fachgebiete'}
             </h2>

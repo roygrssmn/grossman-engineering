@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { projectData } from './selected_impact/projects.js';
 import Navigation from './Navigation.jsx';
 import MainView from './MainView.jsx';
@@ -10,6 +10,17 @@ import NotFoundView from './NotFoundView.jsx';
 import { getPageMetadata, SITE_URL } from './pageMetadata.js';
 import { readSavedLanguage, readSavedDarkMode, savePreference } from './preferences.js';
 
+function linkedSection() {
+    try {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = document.getElementById(id);
+        return target?.matches('main section') ? target : null;
+    } catch {
+        // A malformed URL fragment has no matching section.
+        return null;
+    }
+}
+
 function getInitialPath() {
     const path = window.location.pathname;
     const parts = path.split('/').filter(Boolean);
@@ -17,7 +28,7 @@ function getInitialPath() {
 
     const preferredLanguage = readSavedLanguage();
     const localizedPath = `/${preferredLanguage}${path === '/' ? '' : path}`;
-    window.history.replaceState({}, '', localizedPath);
+    window.history.replaceState({}, '', localizedPath + window.location.search + window.location.hash);
     return localizedPath;
 }
 
@@ -40,6 +51,23 @@ export default function App() {
         }
         return readSavedLanguage();
     });
+
+    // React may mount the section after the browser's initial fragment lookup.
+    const alignSection = useRef(true);
+    useLayoutEffect(() => {
+        if (alignSection.current) {
+            alignSection.current = false;
+            linkedSection()?.scrollIntoView();
+            return;
+        }
+
+        // Wait for native fragment scrolling before restoring the reader's position.
+        const y = window.history.state?.sectionScrollY;
+        if (Number.isFinite(y)) {
+            const frame = requestAnimationFrame(() => window.scrollTo(0, y));
+            return () => cancelAnimationFrame(frame);
+        }
+    }, [currentPath]);
 
     useEffect(() => {
         const onLocationChange = () => {
@@ -137,6 +165,14 @@ export default function App() {
     const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
     
     const toggleLanguage = () => {
+        // A fragment can remain in the URL after the reader scrolls away.
+        const section = linkedSection();
+        if (section) {
+            const top = section.getBoundingClientRect().top;
+            const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            alignSection.current = top >= 0 && (top <= margin + 1 || atEnd);
+        }
         const newLang = language === 'en' ? 'de' : 'en';
         setLanguage(newLang);
         
@@ -148,7 +184,7 @@ export default function App() {
         } else {
             path = `/${newLang}${path === '/' ? '' : path}`;
         }
-        window.history.pushState({}, '', path);
+        window.history.pushState({}, '', path + window.location.search + window.location.hash);
         setCurrentPath(path);
     };
     
@@ -161,6 +197,10 @@ export default function App() {
         // Only opening a different page moves focus. Language and history
         // changes preserve their own focus and scroll behavior.
         focusNextPageRef.current = path !== routePath;
+        // Back should return to the card even if the original fragment is elsewhere.
+        if (routePath === '/' && window.location.hash) {
+            window.history.replaceState({ ...window.history.state, sectionScrollY: window.scrollY }, '');
+        }
         window.history.pushState({}, '', newPath);
         setCurrentPath(newPath);
         window.scrollTo(0, 0);
