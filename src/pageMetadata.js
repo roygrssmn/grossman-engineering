@@ -9,13 +9,13 @@ export function getPageMetadata(routePath, language) {
     const de = language === 'de';
     const project = path.startsWith('/project/') ? projectData[path.slice('/project/'.length)] : null;
     const isNotFound = !pagePaths.includes(path);
-    let title = de ? 'Roy Grossman | Engineering & Quality Leader · Angewandte KI' : 'Roy Grossman | Engineering & Quality Leader · Applied AI';
+    let title = de ? 'Roy Grossman | Angewandte KI · Führung im Engineering' : 'Roy Grossman | Applied AI · Engineering Leadership';
     let description = de
-        ? 'Engineering- und Quality-Leader mit mehr als 15 Jahren Erfahrung in Softwareentwicklung, Quality Engineering und Automatisierung, heute auch mit Fokus auf KI-Produkte.'
-        : 'Engineering and quality leader with 15+ years in software delivery, quality engineering, and automation, now building AI-enabled products.';
+        ? 'Roy Grossmans Arbeit in angewandter KI und Führung im Engineering, von der Modellevaluation bis zur Entwicklung und zum Betrieb von Demo Radar und DemoLogic in Berlin.'
+        : 'Explore Roy Grossman’s work in applied AI and engineering leadership, from evaluating models to building and operating Demo Radar and DemoLogic in Berlin.';
     if (path === '/archive') {
         title = de ? 'Projektarchiv | Roy Grossman' : 'Impact Archive | Roy Grossman';
-        description = de ? 'Frühere Engineering-Führungsarbeit und technische Experimente von Roy Grossman.' : 'Earlier engineering leadership work and technical experiments by Roy Grossman.';
+        description = de ? 'Frühere technische Experimente von Roy Grossman.' : 'Earlier technical experiments by Roy Grossman.';
     } else if (path === '/impressum') {
         title = 'Impressum | Roy Grossman';
         description = de ? 'Anbieter- und Kontaktangaben für grossman.engineering.' : 'Site ownership and contact details for grossman.engineering.';
