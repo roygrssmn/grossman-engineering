@@ -6,7 +6,7 @@ export default function LegalView({ page, language, navigate }) {
             <a href={`/${language}`} onClick={event => navigate('/', event)} className="inline-block mb-12 text-sm underline underline-offset-4">
                 {language === 'en' ? 'Back to overview' : 'Zurück zur Übersicht'}
             </a>
-            <h1 tabIndex={-1} className="font-serif text-4xl md:text-5xl mb-8 text-zinc-900 dark:text-zinc-50">
+            <h1 tabIndex={-1} className="font-serif text-4xl md:text-5xl hyphens-auto break-words mb-8 text-zinc-900 dark:text-zinc-50">
                 {page === 'impressum' ? 'Impressum' : (language === 'en' ? 'Privacy Policy' : 'Datenschutzerklärung')}
             </h1>
             <div className="space-y-4 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
