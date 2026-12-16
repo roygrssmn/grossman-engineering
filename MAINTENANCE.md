@@ -16,18 +16,23 @@ Security headers are in `public/_headers`. Check them in preview after adding ex
 
 ## Production HTTPS
 
-Public requests checked in December 2026:
+On 16 December 2026, each route below returned one `301` redirect from HTTP to HTTPS followed by `200 OK`. The path and query string were preserved, and certificate validation passed. All four HTTPS responses included `Strict-Transport-Security: max-age=2592000` (30 days), CSP, `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY`.
 
-- HTTP returned `200 OK`, without an HTTPS redirect, for `/`, `/en`, `/de/privacy` and `/en/project/demo-logic?check=https`.
-- The HTTPS versions returned `200 OK` and passed certificate validation.
-- CSP, `X-Content-Type-Options` and `X-Frame-Options` were present. HSTS was absent.
+Repeat this check after changes to the domain or Cloudflare settings.
 
-HTTPS is available but is not enforced on the tested routes. Configure an HTTP-to-HTTPS edge redirect for `grossman.engineering`. Cloudflare documents [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) for this purpose. No Cloudflare account settings were inspected or changed during this check.
+```sh
+(
+  for route in / /en /de/privacy '/en/project/demo-logic?check=https'; do
+    echo "Checking $route"
+    curl -fsSL --max-redirs 1 -D - -o /dev/null "http://grossman.engineering$route" || exit 1
+  done
+)
+```
 
-After configuring the redirect, repeat the requests. HTTP should redirect to HTTPS, preserving the path and query string, and the final HTTPS response should load without a loop. Wrangler's development HTTP/HTTPS settings do not enforce production HTTPS. HSTS remains deferred until the redirect is verified.
+Check the `Location` and final response headers. Local Wrangler settings do not verify production redirects or HSTS.
 
-## Temporary dependency override
+## Cloudflare dependencies
 
-The `ws` override in `package.json` fixes [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+The Cloudflare Vite plugin 1.72.2 and Wrangler 4.171.0 with Miniflare 5.20261201.0-beta resolve `ws` 8.23.1 without an override. Earlier versions pinned releases affected by [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
 
-To check whether it is still needed, remove it in a working branch and update the lockfile. Verify that the resolved `ws` versions are patched, then run a clean install, audit, lint, tests and preview check. Keep the override if the dependencies still need it. Avoid `npm audit fix --force`, which can downgrade the Cloudflare tools.
+After updating these tools, run `npm ci`, `npm ls ws` and `npm audit`, then repeat the routing and header checks above.
