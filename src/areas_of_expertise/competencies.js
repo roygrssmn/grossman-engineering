@@ -6,14 +6,14 @@ export const competenciesData = [
             de: 'Angewandte KI & Datensysteme'
         },
         description: {
-            en: 'At Wooga, I launched an internal AI enablement program, built a knowledge base, ran training, and evaluated tools. In DemoLogic, I compare models and providers, measure quality and review effort, and build workflows with human review and recovery.',
-            de: 'Bei Wooga startete ich ein internes KI-Programm, baute eine Wissensbasis auf, gab Schulungen und prüfte Werkzeuge. Mit DemoLogic vergleiche ich Modelle und Anbieter, messe Qualität und Prüfaufwand und entwickle Arbeitsabläufe mit menschlicher Prüfung und Wiederherstellung.'
+            en: 'At Wooga, I launched our internal AI enablement program, led the AI Champions initiative and ran training sessions. For DemoLogic, I evaluated language models for tagging accuracy and review effort.',
+            de: 'Bei Wooga habe ich unser internes Programm zum Einsatz von KI gestartet, die Initiative „AI Champions“ geleitet und Schulungen durchgeführt. Für DemoLogic habe ich evaluiert, wie genau Sprachmodelle Tags vorschlagen und wie aufwendig die Prüfung der Vorschläge ist.'
         }
     },
     {
         id: 'software-architecture',
         title: {
-            en: 'Software Architecture & Delivery',
+            en: 'Software Architecture & Operations',
             de: 'Softwarearchitektur und Betrieb'
         },
         description: {
@@ -25,11 +25,11 @@ export const competenciesData = [
         id: 'engineering-leadership',
         title: {
             en: 'Engineering & People Leadership',
-            de: 'Engineering- & Teamführung'
+            de: 'Führung von Engineering-Teams'
         },
         description: {
-            en: 'Growing multidisciplinary teams, creating clear ownership, and connecting technical decisions to product outcomes. I focus on giving people the context, coaching, and working agreements they need to do strong work together.',
-            de: 'Multidisziplinäre Teams entwickeln, klare Verantwortung schaffen und technische Entscheidungen mit Produktergebnissen verbinden. Mein Fokus liegt auf dem Kontext, Coaching und den Arbeitsvereinbarungen, die Menschen für gute gemeinsame Arbeit brauchen.'
+            en: 'My job as a leader is to create the conditions for people to do their best work. At Architrave, I coached engineers across two teams and helped them agree on who makes which decisions.',
+            de: 'Als Führungskraft schaffe ich die Voraussetzungen dafür, dass Menschen ihre beste Arbeit leisten können. Bei Architrave habe ich zwei Teams begleitet und mit ihnen geklärt, wer welche Entscheidungen trifft.'
         }
     }
 ];

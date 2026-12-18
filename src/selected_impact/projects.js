@@ -28,8 +28,8 @@ export const projectData = {
             de: 'Demo Radar'
         },
         cardTitle: {
-            en: 'From messy public data to a live product',
-            de: 'Von öffentlichen Rohdaten zum Live-Produkt'
+            en: 'Mapping Berlin’s demonstrations',
+            de: 'Von Berliner Versammlungsdaten zur interaktiven Karte'
         },
         cardEyebrow: {
             en: 'Demo Radar · Product Ownership',
@@ -55,8 +55,8 @@ export const projectData = {
             }
         ],
         summary: {
-            en: 'I designed, built and operate Demo Radar, a platform for Berlin demonstration data. I own the architecture, delivery, quality, and operations.',
-            de: 'Ich habe Demo Radar konzipiert und entwickelt und betreibe die Plattform für Berliner Versammlungsdaten. Ich verantworte Architektur, Delivery, Qualität und Betrieb.'
+            en: 'I built and run Demo Radar. When a route calculation fails, the model gets the error and its previous attempt so it can suggest a correction. I review ambiguous cases myself.',
+            de: 'Ich habe Demo Radar entwickelt und betreibe die Plattform selbst. Scheitert die Routenberechnung, erhält das Modell die Fehlermeldung und den letzten Versuch, um eine Korrektur vorzuschlagen. Unklare Fälle prüfe ich selbst.'
         },
         content: {
             en: demoRadarEn,
@@ -70,12 +70,12 @@ export const projectData = {
             de: 'Das Modell auswählen, den Service bauen'
         },
         cardEyebrow: {
-            en: 'DemoLogic · AI Service Engineering',
-            de: 'DemoLogic · KI-Service-Engineering'
+            en: 'DemoLogic · Applied AI',
+            de: 'DemoLogic · Angewandte KI'
         },
         role: { en: 'AI Service Engineering', de: 'KI-Service-Engineering' },
         tags: [
-            { en: 'Model & Provider Evaluation', de: 'Modell- & Anbieterbewertung' },
+            { en: 'Model Evaluation', de: 'Modellevaluation' },
             { en: 'AI Services', de: 'KI-Services' },
             { en: 'Quality & Review Effort', de: 'Qualität & Prüfaufwand' }
         ],
@@ -87,8 +87,8 @@ export const projectData = {
             }
         ],
         summary: {
-            en: 'I built and deployed DemoLogic to suggest tags for Demo Radar. I compared language models with simpler baselines and evaluated precision, recall and coverage. Qwen and Gemini met all three targets on previously reviewed examples. Both fell short on recall when tested on fresh data. Suggestions require human approval before publication. A separate trial showed no clear time savings over manual tagging.',
-            de: 'Ich habe DemoLogic entwickelt und in Betrieb genommen, um Tags für Demo Radar vorzuschlagen. Ich verglich Sprachmodelle mit einfacheren Verfahren und prüfte Präzision, Recall und Abdeckung. Bei bereits geprüften Beispielen erreichten Qwen und Gemini alle drei Ziele. Bei neuen Daten verfehlten beide das Recall-Ziel. Die Vorschläge müssen vor der Veröffentlichung von einem Menschen freigegeben werden. Ein separater Test zeigte keinen klaren Zeitvorteil gegenüber der manuellen Tagvergabe.'
+            en: 'I built DemoLogic to suggest tags for human review in Demo Radar. Qwen and Gemini met my precision, recall and coverage targets on 54 previously reviewed cases. Both missed the recall target on new cases. A separate trial showed no clear time savings over manual tagging.',
+            de: 'Ich habe DemoLogic entwickelt, um Tags für Demo Radar vorzuschlagen. Ich prüfe sie vor der Veröffentlichung. Bei 54 bereits geprüften Fällen erreichten Qwen und Gemini meine Ziele für Präzision, Recall und Abdeckung. Bei neuen Fällen verfehlten beide das Recall-Ziel. Ein separater Test zeigte keinen klaren Zeitvorteil gegenüber der manuellen Tagvergabe.'
         },
         content: { en: demoLogicEn, de: demoLogicDe }
     },
@@ -102,11 +102,11 @@ export const projectData = {
             en: 'Director, QA Engineering',
             de: 'Director, QA Engineering'
         },
-        tags: ['Shift Left', 'Automation', 'SDLC'],
+        tags: ['Shift Left', { en: 'Automation', de: 'Automatisierung' }, { en: 'Team Leadership', de: 'Teamführung' }],
         links: [],
         summary: {
-            en: 'Scaled a QA organisation from 1 to 20 and advanced Shift Left through a company-wide quality and automation strategy, helping shorten the release pipeline from four weeks to two.',
-            de: 'Aufbau einer QA-Organisation von 1 auf 20 und Verankerung von Shift Left durch eine unternehmensweite Qualitäts- und Automatisierungsstrategie – als Beitrag zur Verkürzung der Release-Pipeline von vier auf zwei Wochen.'
+            en: 'I grew the QA organization from one person to 20 and embedded QA in game teams. Our work helped cut the release pipeline from four weeks to two.',
+            de: 'Ich habe die QA-Organisation von einer auf 20 Personen ausgebaut und QA direkt in den Spieleentwicklungsteams verankert. Damit trugen wir dazu bei, die Release-Pipeline von vier auf zwei Wochen zu verkürzen.'
         },
         content: {
             en: frameworkEn,
@@ -131,7 +131,7 @@ export const projectData = {
         links: [],
         summary: {
             en: 'I led two product teams with 10 people in total across backend, frontend, DevOps and QA. I coached team members, clarified responsibilities and helped the teams connect roadmap priorities to business goals.',
-            de: 'Ich leitete zwei Produktteams mit insgesamt zehn Personen aus Backend, Frontend, DevOps und QA. Ich coachte einzelne Teammitglieder, klärte Zuständigkeiten und half den Teams, die Prioritäten ihrer Roadmap mit den Geschäftszielen zu verbinden.'
+            de: 'Ich leitete zwei Produktteams mit insgesamt zehn Personen aus Backend, Frontend, DevOps und QA. Ich habe Teammitglieder begleitet, Zuständigkeiten geklärt und mit beiden Teams die Prioritäten der Roadmap auf die Geschäftsziele abgestimmt.'
         },
         content: {
             en: leadershipEn,
@@ -155,16 +155,16 @@ export const projectData = {
         ],
         links: [],
         summary: {
-            en: 'I designed and documented a local OpenShell workflow for coding agents, using one checkout per repository. I added configuration examples, startup helpers and recovery instructions, with real application keys and gateway administration kept on the host.',
-            de: 'Ich habe einen lokalen OpenShell-Workflow für Coding-Agenten mit einem Checkout pro Repository entworfen und dokumentiert. Dazu habe ich Konfigurationsbeispiele, Startskripte und Anleitungen zur Wiederherstellung erstellt. Echte Anwendungsschlüssel und die Gateway-Administration bleiben auf dem Host.'
+            en: 'I wanted coding agents to edit code and run tools without broad access to my development environment. I built a sandboxed workflow with OpenShell, keeping application keys and gateway administration on the host.',
+            de: 'Ich wollte, dass Coding-Agenten Code ändern und Tools ausführen können, ohne weitreichenden Zugriff auf meine Entwicklungsumgebung zu erhalten. Mit OpenShell habe ich dafür eine Sandbox eingerichtet. Anwendungsschlüssel und Gateway-Verwaltung bleiben auf dem Host.'
         },
         content: { en: openshellEn, de: openshellDe }
     },
     'developer-platform': {
         company: 'JFrog',
         title: {
-            en: 'QA Automation at Platform Scale',
-            de: 'QA-Automatisierung im Plattform-Maßstab'
+            en: 'Test automation for a developer platform',
+            de: 'Testautomatisierung für eine Entwicklerplattform'
         },
         role: {
             en: 'QA Technical Lead',
@@ -185,7 +185,7 @@ export const projectData = {
         archived: true,
         title: {
             en: 'RAG Reliability Proof of Concept',
-            de: 'RAG-Reliability Proof of Concept'
+            de: 'Wie zuverlässig ist RAG?'
         },
         role: {
             en: 'AI Evaluation & Quality',
@@ -194,8 +194,8 @@ export const projectData = {
         tags: ['RAG', 'Evaluation', 'Guardrails'],
         links: [],
         summary: {
-            en: 'A 2024 GPT-4/Dify proof of concept for internal documentation, examining retrieval, source grounding, and failure cases before considering production use.',
-            de: 'Ein GPT-4/Dify-PoC aus dem Jahr 2024 für interne Dokumentation: Prüfung von Retrieval, Quellenbindung und Fehlerfällen vor einem möglichen Produktiveinsatz.'
+            en: 'In 2024, I led a proof of concept with GPT-4 and Dify. We tested whether the assistant could find the right internal documentation and back up its answers with sources.',
+            de: '2024 leitete ich einen Versuch mit GPT-4 und Dify. Wir prüften, ob der Assistent die passenden internen Dokumente fand und seine Antworten mit Quellen belegen konnte.'
         },
         content: {
             en: ragEn,
@@ -215,8 +215,8 @@ export const projectData = {
         tags: [{ en: 'Local AI', de: 'Lokale KI' }, 'Docker', 'Self-hosting'],
         links: [],
         summary: {
-            en: 'A private environment for experimenting with self-hosting, automation, local AI, and the operational trade-offs of owning the full stack.',
-            de: 'Eine private Umgebung für Experimente mit Self-Hosting, Automatisierung, lokaler KI und den operativen Konsequenzen vollständiger technischer Verantwortung.'
+            en: 'I run a home lab to experiment with self-hosting, automation and local AI. I learned to keep the setup simple enough to restore when something breaks.',
+            de: 'In meinem Heimlabor experimentiere ich mit Self-Hosting, Automatisierung und lokaler KI. Ich habe gelernt, das System so einfach zu halten, dass ich es im Fehlerfall wiederherstellen kann.'
         },
         content: {
             en: homelabEn,

@@ -8,12 +8,12 @@ export default function HeroSection({ language, navigate }) {
         contact: 'Get in touch',
         focus: 'Continuing the AI Engineering course at neue fische × SPICED Academy, with expected completion in February 2027, while developing Demo Radar and DemoLogic.',
         proofHeading: 'Experience across previous roles',
-        proofContext: 'The user and download figures describe the products. The case studies explain my contribution.',
+        proofContext: 'The player and download figures describe the products. The case studies explain my contribution.',
         proof: [
-            ['QA organization', '1 → 20', 'people', 'framework'],
-            ['Product reach', '1.5M+', 'daily active users', 'framework'],
+            ['QA team size', '1 → 20', 'people', 'framework'],
+            ['Product reach', '1.5M+', 'daily active players', 'framework'],
             ['Release pipeline', '≈4 → 2', 'weeks', 'framework'],
-            ['Developer platform scale', '≈1B', 'monthly downloads', 'developer-platform']
+            ['Developer platform', '≈1B', 'monthly downloads', 'developer-platform']
         ]
     } : {
         eyebrow: 'Roy Grossman · Berlin · Angewandte KI · Führung im Engineering',
@@ -24,12 +24,12 @@ export default function HeroSection({ language, navigate }) {
         contact: 'Kontakt aufnehmen',
         focus: 'Weiterbildung in KI-Engineering an der neue fische × SPICED Academy mit geplantem Abschluss im Februar 2027 und Weiterentwicklung von Demo Radar und DemoLogic.',
         proofHeading: 'Erfahrung aus früheren Rollen',
-        proofContext: 'Die Nutzer- und Downloadzahlen beziehen sich auf die Produkte. Die Fallstudien erläutern meinen Beitrag.',
+        proofContext: 'Die Spieler- und Downloadzahlen beziehen sich auf die Produkte. Die Fallstudien erläutern meinen Beitrag.',
         proof: [
-            ['QA-Organisation', '1 → 20', 'Personen', 'framework'],
-            ['Produktreichweite', '1,5 Mio.+', 'täglich aktive Nutzer', 'framework'],
+            ['Größe des QA-Teams', '1 → 20', 'Personen', 'framework'],
+            ['Produkt\u00adreichweite', '1,5 Mio.+', 'täglich aktive Spielerinnen und Spieler', 'framework'],
             ['Release-Pipeline', '≈4 → 2', 'Wochen', 'framework'],
-            ['Developer-Plattform', '≈1 Mrd.', 'Downloads pro Monat', 'developer-platform']
+            ['Entwickler\u00adplattform', '≈1 Mrd.', 'Downloads pro Monat', 'developer-platform']
         ]
     };
 
@@ -61,7 +61,7 @@ export default function HeroSection({ language, navigate }) {
                         <a key={label} href={`/${language}/project/${project}`} onClick={event => navigate(`/project/${project}`, event)} className="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400">
                             <p className="font-serif text-2xl text-zinc-900 dark:text-zinc-50 mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{value}</p>
                             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-2">{unit}</p>
-                            <p className="py-1 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{label}</p>
+                            <p className="py-1 text-xs font-medium break-words uppercase tracking-wide text-zinc-500 dark:text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-focus-visible:text-blue-600 dark:group-focus-visible:text-blue-400 transition-colors">{label}</p>
                         </a>
                     ))}
                 </div>
